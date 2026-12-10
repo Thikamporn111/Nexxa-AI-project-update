@@ -331,8 +331,8 @@ function fridays(){
   return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
   <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)}) · ติ๊กเมื่อเสร็จ</h4><div class="ag">${ag.map(t=>`<label class="agi">${tick(t)}<span class="${t.s==='done'?'dn':''}">${esc(t.t)}</span>${st(t.s)}${diff(t)}</label>`).join('')||'<div>ไม่มีงานครบกำหนดในสัปดาห์นี้</div>'}</div><h4>คำถามถึงอาจารย์</h4><ul>${(m.q||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="nt"><label class="okl"><input type="checkbox" data-ok="${i}"${m.ok?' checked':''}>คุยกับอาจารย์แล้ว</label><h4 style="margin:0">อาจารย์แนะนำว่า</h4><textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button></div>
-  <h4 style="margin:6px 0 0">ไฟล์แนบ ${fs.length?'('+fs.length+')':''}</h4><ul class="files">${fs.map(f=>`<li>${clip}<a href="${esc(pub(f.path))}" target="_blank" rel="noopener">${esc(f.name)}</a><small>${kb(f.size)}</small><button type="button" class="x" data-rm="${esc(f.id)}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button></li>`).join('')}</ul>
-  <label class="up${SB?'':' off'}">${clip}<span id="u-${i}">${SB?'อัปโหลดไฟล์ (ไม่เกิน '+MAXMB+' MB)':'อัปโหลดได้เมื่อเชื่อม Supabase'}</span><input type="file" multiple data-up="${i}"${SB?'':' disabled'}></label>
+  <h4 style="margin:6px 0 0">ไฟล์แนบ ${fs.length?'('+fs.length+')':''}</h4><ul class="files">${fs.map(f=>`<li>${clip}<a href="${esc(f.local?f.url:pub(f.path))}" target="_blank" rel="noopener"${f.local?" download=\""+esc(f.name)+"\"":""}>${esc(f.name)}</a><small>${kb(f.size)}${f.local?" · ในเครื่องนี้":""}</small><button type="button" class="x" data-rm="${esc(f.id)}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button></li>`).join('')}</ul>
+  <label class="up">${clip}<span id="u-${i}">${SB?'แนบไฟล์ (ไม่เกิน '+MAXMB+' MB)':'แนบไฟล์ (ตอนนี้เก็บในเบราว์เซอร์นี้)'}</span><input type="file" multiple data-up="${i}"></label>
   ${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}</div>`;
 }
 
@@ -362,8 +362,14 @@ function local(){try{localStorage.setItem('nexxa-sched',JSON.stringify({v:S.v,at
 function saveTask(t){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('tasks').upsert(toRow(t))))}
 function delTask(id){S.tasks=S.tasks.filter(t=>t.id!==id);render();if(!SB)return local();run('กำลังลบ…',async()=>chk(await SB.from('tasks').delete().eq('id',id)))}
 function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({n:m.n,ok:m.ok,updated_at:new Date().toISOString()}).eq('d',m.d)))}
+/* attachments without Supabase: kept in this browser (IndexedDB) */
+let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((res,rej)=>{const r=indexedDB.open("nexxa-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idbDo=(mode,fn)=>idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction("f",mode),q=fn(tx.objectStore("f"));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
+const asLocal=r=>({id:r.id,meeting_d:r.meeting_d,name:r.name,size:r.size,mime:r.mime,created_at:r.created_at,local:true,url:URL.createObjectURL(r.blob)});
+async function localFiles(){try{const all=await idbDo("readonly",s=>s.getAll());return (all||[]).sort((a,b)=>a.created_at.localeCompare(b.created_at)).map(asLocal)}catch(e){return []}}
 async function load(){
- if(!SB){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks;S.m=L.m}}catch(e){}sv('warn',SB_KEY?'โหลดไลบรารี Supabase ไม่ได้':'ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้');render();return}
+ if(!SB){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks;S.m=L.m}}catch(e){}S.files=await localFiles();sv('warn',SB_KEY?'โหลดไลบรารี Supabase ไม่ได้':'ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้');render();return}
  sv('busy','กำลังโหลดจากฐานข้อมูล…');
  try{
   const[a,b,c]=await Promise.all([SB.from('tasks').select('*'),SB.from('meetings').select('*').order('d'),SB.from('meeting_files').select('*').order('created_at')]);
@@ -381,6 +387,11 @@ async function upload(i,files){
   n++;if(lab)lab.textContent=`กำลังอัปโหลด ${n}/${files.length}: ${f.name}`;sv('busy','กำลังอัปโหลด…');
   const ext=(f.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0].toLowerCase();
   const path=`${m.d}/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
+  if(!SB){
+   const rec={id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),meeting_d:m.d,name:f.name,size:f.size,mime:f.type||"",created_at:new Date().toISOString(),blob:f};
+   try{await idbDo("readwrite",s=>s.put(rec));S.files.push(asLocal(rec));sv("warn","แนบแล้ว (เก็บในเบราว์เซอร์นี้)")}catch(e){sv("warn","แนบไฟล์ไม่สำเร็จ: "+(e.message||e))}
+   continue;
+  }
   try{
    chk(await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined,upsert:false}));
    const r=chk(await SB.from('meeting_files').insert({meeting_d:m.d,name:f.name,path,size:f.size,mime:f.type||null}).select().single());
@@ -392,6 +403,7 @@ async function upload(i,files){
 async function removeFile(id){
  const f=S.files.find(x=>x.id===id);if(!f)return;
  S.files=S.files.filter(x=>x!==f);render();
+ if(f.local){URL.revokeObjectURL(f.url);idbDo("readwrite",s=>s.delete(id)).then(()=>sv("warn","ลบไฟล์แล้ว"),e=>sv("warn","ลบไม่สำเร็จ: "+e));return}
  run('กำลังลบไฟล์…',async()=>{chk(await SB.storage.from(BUCKET).remove([f.path]));chk(await SB.from('meeting_files').delete().eq('id',id))});
 }
 function setDone(t,on){
@@ -441,7 +453,7 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.done){const t=S.tasks.find(x=>x.id===el.dataset.done);if(t)setDone(t,el.checked);return}
  if(el.dataset.ok!==undefined){const i=+el.dataset.ok;S.m[i].ok=el.checked;const n=$('#n-'+i);if(n)S.m[i].n=n.value;saveMeet(S.m[i]);return}
- if(el.dataset.up!==undefined&&el.files.length&&SB){upload(+el.dataset.up,[...el.files]);el.value=''}
+ if(el.dataset.up!==undefined&&el.files.length){upload(+el.dataset.up,[...el.files]);el.value=''}
 });
 $('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();render()});
 let dragId=null;
