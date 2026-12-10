@@ -359,7 +359,8 @@ function fridays(){
  const nx=(S.m.find(m=>m.d>=TODAY)||{}).d;
  $('#v-fridays').innerHTML=`<div class="list">${S.m.map((m,i)=>{
   const a=iso(new Date(D(m.d).getTime()-6*864e5));
-  const ag0=S.tasks.filter(t=>(t.ae&&t.ae>=a&&t.ae<=m.d)||(!t.ae&&t.pe>=a&&t.pe<=m.d)||(t.ps<=m.d&&t.pe>=m.d&&t.s!=='done'))const ag=ag0.filter(t=>!m.hide.includes(t.id)),nh=ag0.length-ag.length;
+  const ag0=S.tasks.filter(t=>(t.ae&&t.ae>=a&&t.ae<=m.d)||(!t.ae&&t.pe>=a&&t.pe<=m.d)||(t.ps<=m.d&&t.pe>=m.d&&t.s!=='done')).sort((x,y)=>x.pe.localeCompare(y.pe));
+  const ag=ag0.filter(t=>!m.hide.includes(t.id)),nh=ag0.length-ag.length;
   const fs=S.files.filter(f=>f.meeting_id===m.id);
   const d=D(m.d),past=m.d<TODAY;
   return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>${wd(m.d)} · ครั้งที่ ${i+1}</small>${m.d!==m.od?`<small class="mv">เลื่อนจาก ${wd(m.od)} ${f1(m.od)}</small>`:''}<label class="chg">เปลี่ยนวันคุย<input type="date" data-date="${i}" value="${m.d}" min="${O}" max="${E}"></label>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
