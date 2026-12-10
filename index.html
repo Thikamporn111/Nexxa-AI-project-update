@@ -4,192 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ตารางงาน NEXXA</title>
-<meta name="claude:search" content="ตารางงานโครงงานหุ่นยนต์คัดกรองใบผัก NEXXA ช่วงพฤศจิกายน 2569 ถึงกลางกุมภาพันธ์ 2570 เทียบแผนกับวันที่เสร็จจริง มีมุมมองตารางเวลาแบบแกนต์ บอร์ดคัมบัง และบันทึกการคุยกับอาจารย์ทุกวันศุกร์ หน้าตาเป็นแดชบอร์ดโทนมืด การ์ดมีแท็กสี คล้ายบอร์ดจัดการโปรเจกต์">
+<meta name="claude:search" content="ตารางงานโครงงานหุ่นยนต์คัดกรองใบผัก NEXXA ช่วงพฤศจิกายน 2569 ถึงกลางกุมภาพันธ์ 2570 เทียบแผนกับวันที่เสร็จจริง มีมุมมองรายการ บอร์ดคัมบัง ไทม์ไลน์ และบันทึกการคุยกับอาจารย์ทุกวันศุกร์ หน้าตาเป็นแดชบอร์ดโทนสว่าง แถบเมนูด้านซ้าย การ์ดสีขาว คล้ายบอร์ดจัดการโปรเจกต์">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE work tracker for a student project and its advisor, calm and dense
-   IDEA a dark project board (as in the reference screenshot): sidebar, view switch, tagged cards
-   PICTURE the long plan-vs-actual timeline itself, week grid with Friday advisor markers
-   COLOUR night panels #18191d, periwinkle accent #5a6bf2, tag colours pink/orange/purple/blue/teal
-   TYPE Outfit + Anuphan for Thai
-   LAYOUT rail + sidebar + main on laptop; sidebar becomes a top strip below 900px */
-:root{color-scheme:dark;--bg:#0e0f12;--panel:#18191d;--card:#212328;--card2:#2a2c32;--line:#2e3037;--ink:#eceef3;--mute:#9ca0ab;--acc:#5a6bf2;--red:#e5484d;--teal:#19b5a5}
+/* VOICE calm work tracker for a student project and its advisor, easy to read
+   IDEA a light project-management board (as in the person's reference): sidebar menu, summary strip, tabs, white cards
+   PICTURE the board / list / timeline itself, opening right under the summary strip
+   COLOUR white and #f5f6f8 panels, ink #1b1d22, blue #1d9bf0, status amber / blue / green
+   TYPE Plus Jakarta Sans + IBM Plex Sans Thai
+   LAYOUT sidebar + main on laptop; sidebar becomes a top block below 900px */
+:root{color-scheme:light;--bg:#eceef1;--app:#fff;--soft:#f5f6f8;--line:#e7e8ec;--ink:#1b1d22;--mute:#6b7080;--blue:#1d9bf0;--amber:#e8a317;--green:#22a06b;--red:#e5484d;--gray:#9aa0ad}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:15px/1.5 Outfit,Anuphan,system-ui,sans-serif;overflow-x:clip}
+body{font:15px/1.6 "Plus Jakarta Sans","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;padding:16px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.app{display:grid;grid-template-columns:64px 250px minmax(0,1fr);gap:0;min-height:100vh;max-width:1600px;margin:0 auto;background:var(--panel)}
-.rail{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0;border-right:1px solid var(--line)}
-.logo{width:36px;height:36px;margin-bottom:22px}
-.rail button{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
-.rail button.on{background:var(--acc);color:#fff}
-.rail button:hover{color:var(--ink)}
-.rail svg{width:20px;height:20px}
-.side{padding:22px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
-.side h2{font-size:20px;font-weight:600;margin:0 0 10px}
-.cats{display:flex;flex-direction:column;gap:6px}
-.cat{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:42px;border-radius:10px;border:0;background:var(--card);text-align:left}
-.cat.on{background:var(--acc)}
-.cat i{width:10px;height:10px;border-radius:3px;flex:none}
-.cat span{flex:1}
-.cat b{font-weight:500;color:var(--mute);font-size:13px}
-.cat.on b{color:#fff}
-.next{background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line);text-align:left;width:100%}
-.next small{color:var(--mute);display:block}
-.next strong{display:block;font-size:17px;margin:2px 0 6px}
-.next p{margin:0;font-size:13px;color:var(--mute)}
-.prog{margin-top:auto;background:var(--acc);border-radius:16px;padding:18px;color:#fff}
-.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:grid;place-items:center;margin-bottom:14px}
-.ring div{width:74px;height:74px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:22px;font-weight:700}
-.prog small{opacity:.85;display:block}
-.prog strong{font-size:30px;line-height:1.1;display:block;margin:2px 0 6px;white-space:nowrap}
-.main{padding:22px clamp(16px,2.4vw,30px) 40px;display:flex;flex-direction:column;gap:16px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.top h1{font-size:clamp(26px,3vw,34px);line-height:1.08;letter-spacing:-.02em;margin:0 12px 0 0;font-weight:600}
-.sub{color:var(--mute);margin:-8px 0 0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--card);display:flex;align-items:center;gap:8px}
-.tab.on{background:var(--acc);color:#fff}
-.tab svg{width:16px;height:16px}
-.add{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:#c8cdff}
-.sv{margin-left:auto;color:var(--mute);font-size:13px;display:flex;align-items:center;gap:8px}
-.sv i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
-.sv.ok i{background:var(--teal)}.sv.busy i{background:#f0b429}.sv.warn i{background:var(--red)}
-.bar2{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
-.search{display:flex;align-items:center;gap:8px;flex:1 1 220px;max-width:340px}
-.search input{width:100%;min-height:40px;background:transparent;border:0;font-size:16px}
-.search input::placeholder{color:#6d717c}
-.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:13px;margin-left:auto}
-.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.lp{width:22px;height:10px;border:1.5px solid var(--acc);border-radius:3px;background:rgba(90,107,242,.2)}
-.la{width:22px;height:7px;border-radius:3px;background:var(--acc)}
-.lf{width:2px;height:14px;background:#f0b429}.ln{width:2px;height:14px;background:var(--red)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1480px;margin:0 auto;background:var(--app);border-radius:14px;overflow:hidden;min-height:calc(100vh - 32px);box-shadow:0 1px 3px rgba(20,24,40,.06)}
+.side{background:var(--soft);padding:18px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:12px}
+.brand b{font-size:17px;display:block;line-height:1.2}
+.brand small{color:var(--mute);font-size:12px}
+.sec{display:flex;justify-content:space-between;color:var(--gray);font-size:12px;font-weight:600;margin:14px 8px 4px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#3d4150;text-align:left}
+.nav:hover{background:#eceef2}
+.nav.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(20,24,40,.08)}
+.nav i{width:10px;height:10px;border-radius:3px;flex:none;margin:0 4px}
+.nav span{flex:1}
+.nav b{font-weight:500;font-size:12px;color:var(--mute)}
+.mini{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini small{color:var(--mute);font-size:12px;display:block}
+.mini strong{font-size:22px;display:block;line-height:1.3}
+.pbar{height:8px;border-radius:5px;background:#e9ebef;overflow:hidden;margin:8px 0}
+.pbar div{height:100%;background:var(--green);border-radius:5px}
+.main{padding:14px clamp(16px,2.2vw,28px) 28px;display:flex;flex-direction:column;gap:16px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.crumb h1{font-size:18px;font-weight:600;margin:0;display:flex;align-items:center;gap:8px}
+.sv{margin-left:auto;color:var(--mute);font-size:12px;display:flex;align-items:center;gap:7px}
+.sv i{width:7px;height:7px;border-radius:50%;background:var(--gray)}
+.sv.ok i{background:var(--green)}.sv.busy i{background:var(--amber)}.sv.warn i{background:var(--amber)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;align-items:center;background:var(--soft);border-radius:12px;padding:14px 18px}
+.strip small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.strip strong{font-weight:500;font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid #f0c96b;background:#fff8e6;color:#b07a0a;border-radius:7px;font-size:13px;font-weight:500;white-space:nowrap}
+.black{min-height:42px;padding:0 16px;border:0;border-radius:9px;background:#15171c;color:#fff;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+.tab{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 2px;border:0;background:none;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:0 12px;flex:0 1 300px;color:var(--gray)}
+.search input{border:0;min-height:40px;width:100%;font-size:16px;outline:0;color:var(--ink);background:none}
+.blue{margin-left:auto;min-height:42px;padding:0 16px;border:0;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;gap:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:2px}
+.df{font-size:12px;white-space:nowrap}
+.df.late{color:var(--red)}.df.early{color:var(--green)}.df.ok{color:var(--mute)}
+.est{color:var(--gray)}
 .note{color:var(--mute);font-size:13px;margin:0}
-.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
-.st i{width:8px;height:8px;border-radius:50%}
-.df{font-size:12px;white-space:nowrap;padding:2px 7px;border-radius:6px;background:var(--card2)}
-.df.late{color:#ff9b8f}.df.early{color:#5fe0cf}.df.ok{color:var(--mute)}
-/* timeline */
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.gt{width:max-content;min-width:100%}
-.gr{display:grid;grid-template-columns:260px 92px 106px 112px 96px 116px var(--tl);align-items:center;border-bottom:1px solid var(--line)}
-.gr>div{padding:8px 10px}
-.gr .t{position:sticky;left:0;background:var(--panel);z-index:2;border-right:1px solid var(--line);align-self:stretch;cursor:pointer}
-.gr .t b{display:block;font-weight:500;line-height:1.3}
-.gr .t small{color:var(--mute);font-size:12px;display:block;overflow-wrap:anywhere}
-.gr .d{font-size:13px;white-space:nowrap}
-.gr .d.est{color:var(--mute)}
-.gh{position:sticky;top:0;z-index:3;background:var(--card);font-size:13px;color:var(--mute)}
-.gh .t{background:var(--card)}
-.gr>.lane{padding:0;position:relative;height:46px;align-self:stretch;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:56px 100%}
-.gh>.lane{height:auto;background:none;display:grid;grid-template-rows:auto auto}
-.mo{position:relative;height:24px;border-bottom:1px solid var(--line)}
-.mo span{position:absolute;top:3px;padding-left:8px;border-left:1px solid var(--line);color:var(--ink);font-weight:500;white-space:nowrap}
-.wk{position:relative;height:30px}
-.wk span{position:absolute;top:6px;width:56px;text-align:center}
-.wk em{position:absolute;bottom:-1px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#f0b429}
-.pb,.ab{position:absolute;border-radius:4px}
-.pb{top:9px;height:13px;border:1.5px solid}
-.ab{top:27px;height:8px}
-.ab.open{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px)}
-.fl{position:absolute;top:0;bottom:0;width:2px;background:rgba(240,180,41,.45)}
-.nl{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:1}
-.gr:hover .t,.gr:hover{background-color:#1d1e23}
 /* board */
-.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:16px;overflow-x:auto;padding-bottom:6px}
-.col{display:flex;flex-direction:column;gap:12px;min-height:200px;border-radius:14px;padding:4px}
-.col.drop{background:rgba(90,107,242,.12);outline:1.5px dashed var(--acc)}
-.ch{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.2vw,30px);font-weight:600;color:#4a4d57;letter-spacing:-.02em;white-space:nowrap}
-.ch i{width:8px;height:8px;border-radius:50%;flex:none}
-.ch b{font-size:14px;color:var(--mute);font-weight:500;margin-left:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;cursor:grab}
+.board{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.col{background:var(--soft);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:160px}
+.col.drop{outline:2px dashed var(--blue);background:#eaf5fe}
+.ch{display:flex;align-items:center;gap:8px;padding:2px 4px;font-weight:600;font-size:14px}
+.ch .n{background:#e6e8ec;color:var(--mute);border-radius:5px;font-size:12px;padding:0 6px;font-weight:500}
+.ch .plus{margin-left:auto;width:32px;height:32px;border:0;background:none;color:var(--mute);border-radius:7px;font-size:20px;line-height:1}
+.ch .plus:hover{background:#e6e8ec}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:grab}
 .card.drag{opacity:.4}
-.card .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.more{margin-left:auto;width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:20px;line-height:1}
-.more:hover{background:var(--card2);color:var(--ink)}
-.card h3{margin:0;font-size:16px;font-weight:600;line-height:1.3}
-.card p{margin:0;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
-.dc{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;white-space:nowrap;width:max-content}
-.dc svg{width:13px;height:13px}
-.card .f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:9px;font-size:12px;color:var(--mute)}
-.empty{color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.card .h{display:flex;gap:6px;align-items:flex-start}
+.card h3{margin:0;font-size:15px;font-weight:600;line-height:1.4;flex:1}
+.more{width:30px;height:30px;margin:-4px -6px 0 0;border:0;border-radius:7px;background:none;color:var(--mute);font-size:18px;line-height:1;flex:none}
+.more:hover{background:var(--soft)}
+.card p{margin:0;color:var(--mute);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.dl{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
+.dl svg{width:15px;height:15px}
+.card .f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;font-size:12px;color:var(--mute)}
+.card .f .chip{margin-left:auto}
+.empty{color:var(--gray);font-size:13px;border:1px dashed #d6d9df;border-radius:10px;padding:16px;text-align:center}
+/* list */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafbfc}
+td b{font-weight:600;display:block;line-height:1.4}
+td small{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+td.nw{white-space:nowrap}
+tr.mh td{background:var(--soft);font-weight:600;font-size:14px;padding:8px 12px}
+tr.mh small{font-weight:400;margin-left:6px}
+/* timeline */
+.gbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.gt{width:max-content;min-width:100%}
+.gr{display:grid;grid-template-columns:280px var(--tl);border-bottom:1px solid var(--line)}
+.gr .t{position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.gr .t b{display:block;font-weight:500;font-size:14px;line-height:1.35}
+.gr .t small{color:var(--mute);font-size:12px}
+.gh,.gh .t{background:var(--soft);color:var(--mute);font-size:13px}
+.gh{position:sticky;top:0;z-index:3}
+.lane{position:relative;min-height:52px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:56px 100%}
+.gh .lane{background:none;min-height:0}
+.mo{position:relative;height:26px;border-bottom:1px solid var(--line)}
+.mo span{position:absolute;top:3px;padding-left:8px;border-left:1px solid #d9dce2;color:var(--ink);font-weight:500;white-space:nowrap}
+.wk{position:relative;height:28px}
+.wk span{position:absolute;top:4px;width:56px;text-align:center}
+.wk em{position:absolute;bottom:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--amber)}
+.pb,.ab{position:absolute;border-radius:5px}
+.pb{top:10px;height:14px;border:1.5px solid}
+.ab{top:30px;height:9px}
+.ab.open{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 4px,transparent 4px 8px)}
+.fl{position:absolute;top:0;bottom:0;width:2px;background:rgba(232,163,23,.35)}
+.nl{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.lp{width:22px;height:11px;border:1.5px solid var(--blue);border-radius:3px;background:#1d9bf022}
+.la{width:22px;height:8px;border-radius:3px;background:var(--blue)}
+.lf{width:2px;height:14px;background:var(--amber)}.ln{width:2px;height:14px;background:var(--red)}
 /* fridays */
-.mt{display:grid;grid-template-columns:110px minmax(0,1.2fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.mt.now{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
-.mt.past{opacity:.92}
-.dt{display:flex;flex-direction:column;line-height:1}
-.dt b{font-size:44px;font-weight:600;letter-spacing:-.03em}
-.dt span{font-size:16px;margin-top:6px}
-.dt small{color:var(--mute);margin-top:6px}
-.mt h3{margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.35}
+.list{display:flex;flex-direction:column;gap:12px}
+.mt{display:grid;grid-template-columns:96px minmax(0,1.25fr) minmax(0,1fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.mt.now{border-color:var(--blue);box-shadow:0 0 0 3px #1d9bf01f}
+.dt{display:flex;flex-direction:column;line-height:1.1}
+.dt b{font-size:38px;font-weight:600;letter-spacing:-.02em}
+.dt span{font-size:15px;margin-top:4px}
+.dt small{color:var(--mute);font-size:12px;margin-top:6px}
+.mt h3{margin:0;font-size:16px;font-weight:600;line-height:1.45}
 .mt h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:500}
-.mt ul{margin:0;padding-left:18px;color:#c9ccd4;font-size:14px}
-.ag{display:flex;flex-direction:column;gap:6px}
-.ag div{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.mt ul{margin:0;padding-left:18px;font-size:14px}
+.ag{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ag div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nt{display:flex;flex-direction:column;gap:8px}
-.nt textarea{width:100%;min-height:118px;resize:vertical;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+.nt textarea{width:100%;min-height:116px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:16px;background:var(--soft)}
 .nt .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.nt label{display:flex;align-items:center;gap:8px;min-height:40px}
-.nt input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
-.btn{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff}
-.btn.ghost{background:var(--card2);color:var(--ink)}
-.btn.del{background:transparent;color:#ff9b8f;border:1px solid #5a2b2b}
-.hol{color:#f0b429;font-size:13px}
-.list{display:flex;flex-direction:column;gap:14px}
+.nt label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.nt input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}
+.btn{min-height:40px;padding:0 16px;border-radius:9px;border:0;background:var(--blue);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:#fff;color:var(--red);border:1px solid #f3c7c8}
+.hol{color:#b07a0a;font-size:13px}
 /* dialog */
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(560px,94vw)}
-dialog::backdrop{background:rgba(5,6,8,.7)}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);color:var(--ink);box-shadow:0 20px 50px rgba(20,24,40,.25)}
+dialog::backdrop{background:rgba(20,24,40,.35)}
 dialog form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-dialog h3{grid-column:1/-1;margin:0;font-size:20px}
+dialog h3{grid-column:1/-1;margin:0;font-size:19px}
 dialog label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 dialog .w{grid-column:1/-1}
-dialog input,dialog select,dialog textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:8px 10px;font-size:16px;color:var(--ink)}
+dialog input,dialog select,dialog textarea{border:1px solid var(--line);border-radius:9px;min-height:42px;padding:8px 10px;font-size:16px;color:var(--ink);background:#fff}
 dialog .r{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-dialog .r .btn.del{margin-right:auto}
+dialog .r .del{margin-right:auto}
 [hidden]{display:none!important}
-@media(max-width:1100px){.app{grid-template-columns:64px 220px minmax(0,1fr)}.mt{grid-template-columns:90px minmax(0,1fr)}.mt .nt{grid-column:2}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.side{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.side>div:first-child{grid-column:1/-1}.cats{flex-direction:row;overflow-x:auto}.cat{flex:none}.prog{margin:0;display:flex;gap:14px;align-items:center}.ring{margin:0;width:76px;height:76px;flex:none}.ring div{width:58px;height:58px;font-size:18px}.board{grid-template-columns:repeat(4,minmax(260px,82vw));scroll-snap-type:x mandatory}.col{scroll-snap-align:start}}
-@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.mt{grid-template-columns:minmax(0,1fr)}.mt .nt{grid-column:auto}.dt{flex-direction:row;align-items:baseline;gap:8px}.dt b{font-size:34px}.legend{margin-left:0}.gr{grid-template-columns:180px 90px 108px 108px 88px 110px var(--tl)}dialog form{grid-template-columns:1fr}.sv{margin-left:0;width:100%}}
-@media(prefers-reduced-motion:no-preference){.card,.tab,.cat{transition:background .15s,transform .15s}.card:hover{transform:translateY(-2px)}}
+@media(max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .black{grid-column:1/-1;justify-self:start}.mt{grid-template-columns:80px minmax(0,1fr)}.mt .nt{grid-column:2}}
+@media(max-width:900px){body{padding:0}.app{grid-template-columns:minmax(0,1fr);border-radius:0;min-height:100vh}.side{border-right:0;border-bottom:1px solid var(--line)}.navs,.m1{display:none}.cats{display:flex;overflow-x:auto;gap:6px}.nav{flex:none;width:auto}.mini{display:none}.board{grid-template-columns:repeat(4,minmax(260px,82vw));scroll-snap-type:x mandatory}.col{scroll-snap-align:start}}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)}.mt{grid-template-columns:minmax(0,1fr)}.mt .nt{grid-column:auto}.dt{flex-direction:row;align-items:baseline;gap:8px}.dt b{font-size:30px}.gr{grid-template-columns:170px var(--tl)}dialog form{grid-template-columns:1fr}.blue{margin-left:0}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.stack td:first-child{display:block}.stack td:first-child::before{content:none}.stack tr.mh td{display:block}.stack tr.mh td::before{content:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s}.card:hover{box-shadow:0 4px 14px rgba(20,24,40,.08)}}
 </style>
 </head>
 <body>
 <div class="app">
- <nav class="rail" aria-label="มุมมอง">
-  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3C9 9 6 17 8 26c9 1 18-3 22-13-4-3-8-6-12-10z" fill="#5a6bf2"/><path d="M9 27C14 20 19 15 27 11" stroke="#18191d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-  <button data-v="timeline" title="ตารางเวลา" aria-label="ตารางเวลา"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h8M6 10h10M3 15h7"/></svg></button>
-  <button data-v="board" title="บอร์ด" aria-label="บอร์ด"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg></button>
-  <button data-v="fridays" title="ศุกร์คุยอาจารย์" aria-label="ศุกร์คุยอาจารย์"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12v9H9l-4 3v-3H4z"/></svg></button>
- </nav>
  <aside class="side">
-  <div><h2>หมวดงาน</h2><div class="cats" id="cats"></div></div>
-  <button class="next" id="next" type="button"></button>
-  <div class="prog" id="prog"></div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1d9bf0"/><path d="M18 7C11 12 9 18 10.5 26c7 .8 14-2.5 17-10.5-3-2.4-6-5.3-9.5-8.5z" fill="#fff"/><path d="M11 26.5C15 21 19 17.5 25 14.5" stroke="#1d9bf0" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>NEXXA</b><small>หุ่นยนต์คัดกรองใบผัก</small></div></div>
+  <div class="sec m1">เมนู</div>
+  <div class="navs">
+   <button class="nav" data-v="list"><svg class="i" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg><span>รายการงาน</span></button>
+   <button class="nav" data-v="board"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14" rx="1.5"/><rect x="11" y="3" width="6" height="9" rx="1.5"/></svg><span>บอร์ด</span></button>
+   <button class="nav" data-v="timeline"><svg class="i" viewBox="0 0 20 20"><path d="M3 5h8M6 10h10M3 15h7"/></svg><span>ไทม์ไลน์</span></button>
+   <button class="nav" data-v="fridays"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v9H9l-4 3v-3H4z"/></svg><span>ศุกร์คุยอาจารย์</span></button>
+  </div>
+  <div class="sec">หมวดงาน</div>
+  <div class="cats" id="cats"></div>
+  <div class="mini" id="mini"></div>
  </aside>
  <main class="main">
-  <div class="top">
-   <h1>ตารางงาน NEXXA</h1>
-   <div class="tabs" id="tabs">
-    <button class="tab" data-v="timeline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h8M6 10h10M3 15h7"/></svg>ตารางเวลา</button>
-    <button class="tab" data-v="board"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="14" rx="1.5"/><rect x="11" y="3" width="6" height="9" rx="1.5"/></svg>บอร์ด</button>
-    <button class="tab" data-v="fridays"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12v9H9l-4 3v-3H4z"/></svg>ศุกร์คุยอาจารย์</button>
-   </div>
-   <button class="add" id="add" type="button">+ เพิ่มงาน</button>
-   <div class="sv" id="sv"><i></i><span>กำลังเชื่อมต่อ…</span></div>
+  <div class="crumb"><h1><svg class="i" viewBox="0 0 20 20"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.5l2 2H16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>ตารางงานโครงงาน NEXXA</h1><div class="sv" id="sv"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
+  <div class="strip" id="strip"></div>
+  <div class="tabs">
+   <button class="tab" data-v="list"><svg class="i" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg>รายการ</button>
+   <button class="tab" data-v="board"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14" rx="1.5"/><rect x="11" y="3" width="6" height="9" rx="1.5"/></svg>บอร์ด</button>
+   <button class="tab" data-v="timeline"><svg class="i" viewBox="0 0 20 20"><path d="M3 5h8M6 10h10M3 15h7"/></svg>ไทม์ไลน์</button>
+   <button class="tab" data-v="fridays"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v9H9l-4 3v-3H4z"/></svg>ศุกร์คุยอาจารย์</button>
   </div>
-  <p class="sub">หุ่นยนต์คัดกรองใบผัก (OpenCV + ESP32-CAM + AI) · 2 พ.ย. 2569 – 14 ก.พ. 2570 · แผนเทียบกับวันที่เสร็จจริง</p>
-  <div class="bar2">
-   <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" type="search" placeholder="ค้นหางาน หรือชื่อไฟล์…"></label>
-   <div class="legend"><span><i class="lp"></i>แผน</span><span><i class="la"></i>ทำจริง</span><span><i class="lf"></i>ศุกร์คุยอาจารย์</span><span><i class="ln"></i>วันนี้</span></div>
+  <div class="tool" id="tool">
+   <label class="search"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" type="search" placeholder="ค้นหางาน หรือชื่อไฟล์" aria-label="ค้นหางาน"></label>
+   <div class="legend" id="legend" hidden><span><i class="lp"></i>แผน</span><span><i class="la"></i>ทำจริง</span><span><i class="lf"></i>ศุกร์คุยอาจารย์</span><span><i class="ln"></i>วันนี้</span></div>
+   <button class="blue" id="add" type="button"><svg class="i" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>เพิ่มงาน</button>
   </div>
-  <section id="v-timeline"></section>
+  <section id="v-list"></section>
   <section id="v-board" hidden></section>
+  <section id="v-timeline" hidden></section>
   <section id="v-fridays" hidden></section>
-  <p class="note">วันที่ทำจริงของงานที่เสร็จแล้วอิงจาก git commit และวันที่แก้ไขไฟล์ในโปรเจกต์ leaf_cam; งานที่ไม่มีหลักฐานวันที่ใช้วันตามแผนและแสดงเป็นสีจาง แก้ได้ทุกช่องโดยกดที่ชื่องานหรือปุ่ม ⋯</p>
+  <p class="note">วันที่ทำจริงของงานที่เสร็จแล้วอิงจาก git commit และวันที่แก้ไขไฟล์ในโปรเจกต์ leaf_cam; งานที่ไม่มีหลักฐานวันที่ใช้วันตามแผน แสดงเป็นสีจางพร้อม ~ แก้ได้ทุกช่องโดยกดที่งาน</p>
  </main>
 </div>
 <dialog id="dlg"><form id="frm" method="dialog">
@@ -250,8 +257,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SRC=document.documentElement.cloneNode(true);
 SRC.querySelectorAll('script:not([data-k])').forEach(e=>e.remove());
 let S=JSON.parse($('#state').textContent);
-const G={vision:['OpenCV','#e8478b','#fff'],hw:['ฮาร์ดแวร์','#f08c3a','#fff'],ai:['AI','#7b5cf5','#fff'],app:['เว็บ/แอป','#3b82f6','#fff'],data:['ข้อมูล','#19b5a5','#fff'],test:['ทดสอบ','#c9d24a','#1b1c10'],doc:['เอกสาร','#e3b23c','#1d1606']};
-const ST={todo:['ยังไม่เริ่ม','#5a6bf2'],doing:['กำลังทำ','#e5484d'],review:['รออาจารย์ตรวจ','#a78bfa'],done:['เสร็จแล้ว','#19b5a5']};
+const G={vision:['OpenCV','#e8478b'],hw:['ฮาร์ดแวร์','#f08c3a'],ai:['AI','#7b5cf5'],app:['เว็บ/แอป','#1d9bf0'],data:['ข้อมูล','#14a39a'],test:['ทดสอบ','#8a9a1e'],doc:['เอกสาร','#c99312']};
+const IC={
+ todo:'<svg class="i" viewBox="0 0 20 20" style="color:#9aa0ad"><circle cx="10" cy="10" r="7" stroke-dasharray="2.6 2.4"/></svg>',
+ doing:'<svg class="i" viewBox="0 0 20 20" style="color:#e8a317"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg>',
+ review:'<svg class="i" viewBox="0 0 20 20" style="color:#1d9bf0"><path d="M17 10a7 7 0 1 1-2.05-4.95"/><path d="M17 4v3.5h-3.5"/></svg>',
+ done:'<svg class="i" viewBox="0 0 20 20" style="color:#22a06b"><circle cx="10" cy="10" r="7"/><path d="M7 10.2l2 2 4-4.2"/></svg>'};
+const ST={todo:['ยังไม่เริ่ม','#6b7080'],doing:['กำลังทำ','#c98a0c'],review:['รออาจารย์ตรวจ','#1d8fe0'],done:['เสร็จแล้ว','#1e8f5f']};
 const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const TMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -260,53 +272,62 @@ const dd=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const O='2026-11-02',E='2027-02-14',TOT=dd(O,E)+1,PX=8,TODAY=iso(new Date());
 const f1=s=>{const d=D(s);return d.getDate()+' '+TM[d.getMonth()]};
+const fy=s=>{const d=D(s);return d.getDate()+' '+TM[d.getMonth()]+' '+(d.getFullYear()+543)};
+const fl=s=>{const d=D(s);return d.getDate()+' '+TMF[d.getMonth()]+' '+(d.getFullYear()+543)};
 const fr=(a,b)=>{if(!a)return '—';if(!b||a===b)return f1(a);const x=D(a),y=D(b);return x.getMonth()===y.getMonth()?x.getDate()+'–'+f1(b):f1(a)+' – '+f1(b)};
-const tag=g=>{const t=G[g]||G.doc;return `<span class="chip" style="background:${t[1]};color:${t[2]}">${esc(t[0])}</span>`};
-const st=s=>{const t=ST[s]||ST.todo;return `<span class="st"><i style="background:${t[1]}"></i>${t[0]}</span>`};
+const tag=g=>{const t=G[g]||G.doc;return `<span class="chip" style="color:${t[1]}"><i style="background:${t[1]}"></i>${esc(t[0])}</span>`};
+const st=s=>{const t=ST[s]||ST.todo;return `<span class="st" style="color:${t[1]}">${IC[s]||IC.todo}${t[0]}</span>`};
 const diff=t=>{
  if(t.ae){const n=dd(t.pe,t.ae);return n>0?`<span class="df late">ช้า ${n} วัน</span>`:n<0?`<span class="df early">เร็ว ${-n} วัน</span>`:`<span class="df ok">ตรงแผน</span>`}
  const n=dd(t.pe,TODAY);return n>0?`<span class="df late">เลยกำหนด ${n} วัน</span>`:`<span class="df ok">เหลือ ${-n} วัน</span>`};
-const cal='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>';
-let F={g:'all',q:''},V='timeline';
+const act=t=>`<span class="${t.est?'est':''}" title="${esc(t.ev)}">${t.est?'~ ':''}${fr(t.as,t.ae)}</span>`;
+const cal='<svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>';
+let F={g:'all',q:''},V='board';
 const vis=()=>S.tasks.filter(t=>(F.g==='all'||t.g===F.g)&&(!F.q||(t.t+' '+t.d).toLowerCase().includes(F.q))).sort((a,b)=>a.ps.localeCompare(b.ps)||a.pe.localeCompare(b.pe));
 
 function side(){
  const c={};S.tasks.forEach(t=>c[t.g]=(c[t.g]||0)+1);
- $('#cats').innerHTML=[['all','ทั้งหมด','#8c90a0']].concat(Object.keys(G).map(k=>[k,G[k][0],G[k][1]])).map(([k,n,col])=>
-  `<button class="cat${F.g===k?' on':''}" data-g="${k}"><i style="background:${col}"></i><span>${esc(n)}</span><b>${k==='all'?S.tasks.length:(c[k]||0)}</b></button>`).join('');
+ $('#cats').innerHTML=[['all','ทั้งหมด','#9aa0ad']].concat(Object.keys(G).map(k=>[k,G[k][0],G[k][1]])).map(([k,n,col])=>
+  `<button class="nav${F.g===k?' on':''}" data-g="${k}"><i style="background:${col}"></i><span>${esc(n)}</span><b>${k==='all'?S.tasks.length:(c[k]||0)}</b></button>`).join('');
  const done=S.tasks.filter(t=>t.s==='done').length,tot=S.tasks.length,p=tot?Math.round(done/tot*100):0;
  const fin=S.tasks.filter(t=>t.ae),late=fin.filter(t=>dd(t.pe,t.ae)>0).length;
- $('#prog').style.setProperty('--p',p);
- $('#prog').innerHTML=`<div class="ring"><div>${p}%</div></div><div><small>เสร็จแล้ว</small><strong>${done} / ${tot} งาน</strong><small>ทันหรือเร็วกว่าแผน ${fin.length-late} · ช้ากว่าแผน ${late}</small></div>`;
- const nx=S.m.find(m=>m.d>=TODAY);
- $('#next').innerHTML=nx?`<small>คุยกับอาจารย์ครั้งถัดไป</small><strong>ศุกร์ ${f1(nx.d)}${nx.d===TODAY?' · วันนี้':' · อีก '+dd(TODAY,nx.d)+' วัน'}</strong><p>${esc(nx.f)}</p>`:'<small>คุยกับอาจารย์</small><strong>ครบทุกนัดแล้ว</strong>';
+ $('#mini').innerHTML=`<small>ความคืบหน้ารวม</small><strong>${p}%</strong><div class="pbar"><div style="width:${p}%"></div></div><small>เสร็จ ${done} จาก ${tot} งาน · ทันแผน ${fin.length-late} · ช้า ${late}</small>`;
+ const nx=S.m.find(m=>m.d>=TODAY),last=S.tasks.reduce((a,t)=>t.pe>a?t.pe:a,'');
+ const doing=S.tasks.filter(t=>t.s==='doing'||t.s==='review').length;
+ $('#strip').innerHTML=`<div><small>สถานะโครงงาน</small><span class="pill">${IC.doing}กำลังดำเนินการ</span></div>
+ <div><small>กำหนดส่งฉบับสมบูรณ์</small><strong>${fl(last)}</strong></div>
+ <div><small>ความคืบหน้า</small><strong>${done}/${tot} งาน (${p}%)</strong></div>
+ <div><small>ระหว่างทำ / รอตรวจ</small><strong>${doing} งาน · ยังไม่เริ่ม ${S.tasks.filter(t=>t.s==='todo').length}</strong></div>
+ ${nx?`<button class="black" type="button" data-v="fridays">${IC.review.replace('#1d9bf0','#fff')}คุยอาจารย์ ศุกร์ ${f1(nx.d)}${nx.d===TODAY?' (วันนี้)':' (อีก '+dd(TODAY,nx.d)+' วัน)'}</button>`:''}`;
 }
 
-function timeline(){
- const rows=vis(),W=TOT*PX;
- let mo='',wk='',fri='';
- for(let d=D(O);d<=D(E);d.setDate(d.getDate()+1)){
-  const s=iso(d),x=dd(O,s)*PX;
-  if(d.getDate()===1||s===O)mo+=`<span style="left:${x}px">${TMF[d.getMonth()]} ${d.getFullYear()+543}</span>`;
-  if(d.getDay()===1)wk+=`<span style="left:${x}px">${d.getDate()}</span>`;
- }
- S.m.forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="ศุกร์ ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
- const nowx=TODAY>=O&&TODAY<=E?`<i class="nl" style="left:${dd(O,TODAY)*PX+PX/2-1}px"></i>`:'';
- const head=`<div class="gr gh"><div class="t">งาน</div><div>หมวด</div><div>แผน</div><div>ทำจริง</div><div>ต่างจากแผน</div><div>สถานะ</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>`;
- const body=rows.map(t=>{
-  const col=(G[t.g]||G.doc)[1];
-  const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}33" title="แผน ${fr(t.ps,t.pe)}"></i>`;
-  let ab='';
-  if(t.as){const end=t.ae||(TODAY>t.as?TODAY:t.as);ab=`<i class="ab${t.ae?'':' open'}" style="left:${dd(O,t.as)*PX}px;width:${(dd(t.as,end)+1)*PX}px;background-color:${col}" title="ทำจริง ${fr(t.as,t.ae)}"></i>`}
-  return `<div class="gr" data-id="${t.id}"><div class="t" data-edit="${t.id}"><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div><div>${tag(t.g)}</div><div class="d">${fr(t.ps,t.pe)}</div><div class="d${t.est?' est':''}" title="${esc(t.ev)}">${t.est?'~ ':''}${fr(t.as,t.ae)}</div><div>${diff(t)}</div><div>${st(t.s)}</div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
- $('#v-timeline').innerHTML=`<div class="scroll" style="--tl:${W}px"><div class="gt">${head}${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div>`;
+function list(){
+ const rows=vis();let html='',m='';
+ rows.forEach(t=>{const d=D(t.ps),k=d.getFullYear()+'-'+d.getMonth();
+  if(k!==m){m=k;const n=rows.filter(x=>{const y=D(x.ps);return y.getFullYear()+'-'+y.getMonth()===k}).length;html+=`<tr class="mh"><td colspan="6">${TMF[d.getMonth()]} ${d.getFullYear()+543}<small>${n} งาน</small></td></tr>`}
+  html+=`<tr class="row" data-edit="${t.id}"><td><b>${esc(t.t)}</b><small>${esc(t.d)}</small></td><td data-l="หมวด">${tag(t.g)}</td><td class="nw" data-l="แผน">${fr(t.ps,t.pe)}</td><td class="nw" data-l="ทำจริง">${act(t)}</td><td data-l="เทียบแผน">${diff(t)}</td><td data-l="สถานะ">${st(t.s)}</td></tr>`});
+ $('#v-list').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>งาน</th><th>หมวด</th><th>แผน</th><th>ทำจริง</th><th>เทียบแผน</th><th>สถานะ</th></tr></thead><tbody>${html||'<tr><td colspan="6" class="empty">ไม่พบงานที่ค้นหา</td></tr>'}</tbody></table></div>`;
 }
 
 function board(){
  const rows=vis();
- $('#v-board').innerHTML=`<div class="board">${Object.keys(ST).map(k=>{const list=rows.filter(t=>t.s===k);
-  return `<div class="col" data-s="${k}"><div class="ch">${ST[k][0]}<i style="background:${ST[k][1]}"></i><b>${list.length}</b></div>${list.map(t=>
-   `<article class="card" draggable="true" data-id="${t.id}"><div class="h">${tag(t.g)}<button class="more" data-edit="${t.id}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><span class="dc">${cal}แผนเสร็จ ${f1(t.pe)}</span><div class="f"><span>จริง ${t.est?'~ ':''}${fr(t.as,t.ae)}</span>${diff(t)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}</div>`}).join('')}</div>`;
+ $('#v-board').innerHTML=`<div class="board">${Object.keys(ST).map(k=>{const L=rows.filter(t=>t.s===k);
+  return `<div class="col" data-s="${k}"><div class="ch" style="color:${ST[k][1]}">${IC[k]}${ST[k][0]}<span class="n">${L.length}</span><button class="plus" type="button" data-new="${k}" aria-label="เพิ่มงานใน ${ST[k][0]}">+</button></div>${L.map(t=>
+   `<article class="card" draggable="true" data-id="${t.id}"><div class="h"><h3>${esc(t.t)}</h3><button class="more" type="button" data-edit="${t.id}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><p>${esc(t.d)}</p><div class="dl">${cal}แผน ${fr(t.ps,t.pe)} ${D(t.pe).getFullYear()+543}</div><div class="f"><span>จริง ${act(t)}</span>${diff(t)}${tag(t.g)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}</div>`}).join('')}</div>`;
+}
+
+function timeline(){
+ const rows=vis(),W=TOT*PX;let mo='',wk='',fri='';
+ for(let d=D(O);d<=D(E);d.setDate(d.getDate()+1)){const s=iso(d),x=dd(O,s)*PX;
+  if(d.getDate()===1||s===O)mo+=`<span style="left:${x}px">${TMF[d.getMonth()]} ${d.getFullYear()+543}</span>`;
+  if(d.getDay()===1)wk+=`<span style="left:${x}px">${d.getDate()}</span>`}
+ S.m.forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="ศุกร์ ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
+ const nowx=TODAY>=O&&TODAY<=E?`<i class="nl" style="left:${dd(O,TODAY)*PX+PX/2-1}px"></i>`:'';
+ const body=rows.map(t=>{const col=(G[t.g]||G.doc)[1];
+  const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}22" title="แผน ${fr(t.ps,t.pe)}"></i>`;
+  let ab='';if(t.as){const end=t.ae||(TODAY>t.as?TODAY:t.as);ab=`<i class="ab${t.ae?'':' open'}" style="left:${dd(O,t.as)*PX}px;width:${(dd(t.as,end)+1)*PX}px;background-color:${col}" title="ทำจริง ${fr(t.as,t.ae)}"></i>`}
+  return `<div class="gr"><div class="t" data-edit="${t.id}"><b>${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
+ $('#v-timeline').innerHTML=`<div class="gbox" style="--tl:${W}px"><div class="gt"><div class="gr gh"><div class="t">งาน</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div>`;
 }
 
 function fridays(){
@@ -315,44 +336,45 @@ function fridays(){
   const a=iso(new Date(D(m.d).getTime()-6*864e5));
   const ag=S.tasks.filter(t=>(t.ae&&t.ae>=a&&t.ae<=m.d)||(!t.ae&&t.pe>=a&&t.pe<=m.d)||(t.ps<=m.d&&t.pe>=m.d&&t.s!=='done')).sort((x,y)=>x.pe.localeCompare(y.pe));
   const d=D(m.d),past=m.d<TODAY;
-  return `<article class="mt${m.d===nx?' now':''}${past?' past':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small></div>
+  return `<article class="mt${m.d===nx?' now':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small></div>
   <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)})</h4><div class="ag">${ag.map(t=>`<div>${st(t.s)}<span>${esc(t.t)}</span>${diff(t)}</div>`).join('')||'<div>ไม่มีงานครบกำหนดในสัปดาห์นี้</div>'}</div><h4>คำถามถึงอาจารย์</h4><ul>${m.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="nt"><h4 style="margin:0">อาจารย์แนะนำว่า</h4><textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><label><input type="checkbox" id="k-${i}" data-ok="${i}"${m.ok?' checked':''}>คุยแล้ว</label><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button></div>${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}</div>`;
 }
 
+const VIEWS={list,board,timeline,fridays};
 function render(){
  side();
- $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
- ['timeline','board','fridays'].forEach(v=>$('#v-'+v).hidden=v!==V);
- $('.bar2').hidden=V==='fridays';
- ({timeline,board,fridays})[V]();
+ $$('.nav[data-v],.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
+ Object.keys(VIEWS).forEach(v=>$('#v-'+v).hidden=v!==V);
+ $('#tool').hidden=V==='fridays';$('#legend').hidden=V!=='timeline';
+ VIEWS[V]();
 }
 
-/* saving: publish a new version of this page with the state embedded */
+/* saving: inside Claude the page republishes itself; elsewhere (GitHub Pages) it keeps edits in this browser */
 let art,ready=false,pend=false,tm;
 const sv=(cls,txt)=>{$('#sv').className='sv '+cls;$('#sv span').textContent=txt};
 function html(){const c=SRC.cloneNode(true);c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
 function persist(){
  S.at=Date.now();
  if(!ready){pend=true;sv('busy','รอเชื่อมต่อเพื่อบันทึก…');return}
- if(!art){try{localStorage.setItem('nexxa-sched',JSON.stringify(S));sv('warn','บันทึกในเบราว์เซอร์นี้เท่านั้น')}catch(e){sv('warn','บันทึกไม่ได้')}return}
+ if(!art){try{localStorage.setItem('nexxa-sched',JSON.stringify(S));sv('warn','บันทึกในเบราว์เซอร์นี้แล้ว')}catch(e){sv('warn','บันทึกไม่ได้')}return}
  clearTimeout(tm);sv('busy','กำลังบันทึก…');
  tm=setTimeout(()=>art.publish(html()).then(()=>sv('ok','บันทึกแล้ว')).catch(e=>{const c=String(e&&(e.code||e.message)||e);sv('warn',/not_(granted|writer)/.test(c)?'อ่านอย่างเดียว บันทึกไม่ได้':/conflict/.test(c)?'มีคนแก้พร้อมกัน โหลดใหม่แล้ว':'บันทึกไม่สำเร็จ')}),700);
 }
 function commit(){render();persist()}
 const ok=a=>{art=a;ready=true;
- if(!a){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v&&L.at>S.at){S=L;render()}}catch(e){}sv('warn','ใช้งานแบบออฟไลน์: บันทึกในเบราว์เซอร์นี้')}
+ if(!a){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v&&L.at>S.at){S=L;render()}}catch(e){}sv('warn','แก้ไขได้ บันทึกไว้ในเบราว์เซอร์นี้')}
  else sv('ok','พร้อมบันทึก');
  if(pend){pend=false;persist()}};
-try{const u=window.claude&&window.claude.use;if(u)window.claude.use('artifact').then(ok,()=>ok(null));else setTimeout(()=>ok(null),0)}catch(e){ok(null)}
+try{if(window.claude&&window.claude.use)window.claude.use('artifact').then(ok,()=>ok(null));else setTimeout(()=>ok(null),0)}catch(e){ok(null)}
 
 /* edit dialog */
 const dlg=$('#dlg');let cur=null;
 $('#f-g').innerHTML=Object.keys(G).map(k=>`<option value="${k}">${G[k][0]}</option>`).join('');
 $('#f-s').innerHTML=Object.keys(ST).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('');
-function open(id){
+function open(id,s){
  cur=id?S.tasks.find(t=>t.id===id):null;
- const t=cur||{t:'',d:'',g:'doc',s:'todo',ps:TODAY,pe:TODAY,as:'',ae:'',ev:''};
+ const t=cur||{t:'',d:'',g:'doc',s:s||'todo',ps:TODAY,pe:TODAY,as:'',ae:'',ev:''};
  $('#dh').textContent=cur?'แก้ไขงาน':'เพิ่มงานใหม่';$('#f-del').hidden=!cur;
  ['t','d','g','s','ps','pe','as','ae','ev'].forEach(k=>$('#f-'+k).value=t[k]||'');
  dlg.showModal();
@@ -368,14 +390,14 @@ $('#frm').addEventListener('submit',e=>{
  dlg.close();commit();
 });
 $('#f-x').onclick=()=>dlg.close();
-$('#f-del').onclick=()=>{if(!cur)return;if($('#f-del').dataset.arm){S.tasks=S.tasks.filter(t=>t!==cur);delete $('#f-del').dataset.arm;$('#f-del').textContent='ลบงาน';dlg.close();commit()}else{$('#f-del').dataset.arm=1;$('#f-del').textContent='กดอีกครั้งเพื่อลบ'}};
+$('#f-del').onclick=()=>{if(!cur)return;if($('#f-del').dataset.arm){S.tasks=S.tasks.filter(t=>t!==cur);dlg.close();commit()}else{$('#f-del').dataset.arm=1;$('#f-del').textContent='กดอีกครั้งเพื่อลบ'}};
 dlg.addEventListener('close',()=>{delete $('#f-del').dataset.arm;$('#f-del').textContent='ลบงาน'});
 
 /* events */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],#add,#next');if(!b)return;
+ const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],[data-new],#add');if(!b)return;
  if(b.id==='add')return open(null);
- if(b.id==='next'){location.hash='fridays';return}
+ if(b.dataset.new)return open(null,b.dataset.new);
  if(b.dataset.v){location.hash=b.dataset.v;return}
  if(b.dataset.g){F.g=b.dataset.g;render();return}
  if(b.dataset.edit)return open(b.dataset.edit);
@@ -389,7 +411,7 @@ document.addEventListener('dragend',()=>{$$('.card.drag,.col.drop').forEach(x=>x
 document.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();$$('.col.drop').forEach(x=>x!==c&&x.classList.remove('drop'));c.classList.add('drop')});
 document.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();const t=S.tasks.find(x=>x.id===dragId);dragId=null;if(!t||t.s===c.dataset.s)return render();
  t.s=c.dataset.s;if(t.s!=='todo'&&!t.as)t.as=TODAY;if(t.s==='done'&&!t.ae)t.ae=TODAY;if(t.s==='todo'||t.s==='doing')t.ae='';commit()});
-const route=()=>{const h=location.hash.slice(1);V=['timeline','board','fridays'].includes(h)?h:'timeline';render()};
+const route=()=>{const h=location.hash.slice(1);V=VIEWS[h]?h:'board';render()};
 addEventListener('hashchange',route);
 route();
 }
