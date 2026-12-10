@@ -250,7 +250,7 @@ dialog .r .del{margin-right:auto}
 {
 /* Supabase project "Nexxa update project". The publishable (anon) key is meant to be public. */
 const SB_URL='https://rnwyahcimnhrpgzylcad.supabase.co';
-const SB_KEY='';
+const SB_KEY='sb_publishable_urs72mMsvbJGpg6CwLdZKA_q-lcbKxy';
 const BUCKET='nexxa-files',MAXMB=50;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S=JSON.parse($('#state').textContent);S.files=[];
@@ -386,9 +386,14 @@ async function load(){
  try{
   const[a,b,c]=await Promise.all([SB.from('tasks').select('*'),SB.from('meetings').select('*').order('d'),SB.from('meeting_files').select('*').order('created_at')]);
   chk(a);chk(b);chk(c);
+  if(!a.data.length||!b.data.length){/* first run: fill the empty database from this browser's saved edits, else the built-in schedule */
+   try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks;S.m=L.m;norm()}}catch(e){}
+   if(!a.data.length)chk(await SB.from('tasks').upsert(S.tasks.map(toRow),{onConflict:'id',ignoreDuplicates:true}));
+   if(!b.data.length)chk(await SB.from('meetings').upsert(S.m.map(m=>({id:m.id,d:m.d,od:m.od,f:m.f,q:m.q||[],n:m.n||'',ok:!!m.ok,hol:m.hol||null})),{onConflict:'id',ignoreDuplicates:true}));
+  }
   if(a.data.length)S.tasks=a.data.map(fromRow);
-  if(b.data.length)S.m=b.data.map(r=>({id:r.id,od:r.od,d:r.d,nt:r.updated_at,f:r.f,q:Array.isArray(r.q)?r.q:[],n:r.n||'',ok:!!r.ok,hol:r.hol||''}));
-  S.files=c.data;sv('ok','ข้อมูลล่าสุดจากฐานข้อมูล');
+  if(b.data.length){S.m=b.data.map(r=>({id:r.id,od:r.od,d:r.d,nt:r.updated_at,f:r.f,q:Array.isArray(r.q)?r.q:[],n:r.n||'',ok:!!r.ok,hol:r.hol||''}));norm()}
+  S.files=c.data.concat(await localFiles());sv('ok','เชื่อมฐานข้อมูล Supabase แล้ว');
  }catch(e){sv('warn','เชื่อมฐานข้อมูลไม่ได้: '+(e.message||e))}
  render();
 }
