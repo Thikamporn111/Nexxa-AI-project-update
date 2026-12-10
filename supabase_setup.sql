@@ -17,3 +17,6 @@ insert into storage.buckets (id, name, public, file_size_limit) values ('nexxa-f
 create policy nexxa_files_read on storage.objects for select to anon, authenticated using (bucket_id = 'nexxa-files');
 create policy nexxa_files_insert on storage.objects for insert to anon, authenticated with check (bucket_id = 'nexxa-files');
 create policy nexxa_files_delete on storage.objects for delete to anon, authenticated using (bucket_id = 'nexxa-files');
+
+-- Editable checklist per meeting (added 10 Dec 2026)
+alter table public.meetings add column if not exists items jsonb not null default '[]';
