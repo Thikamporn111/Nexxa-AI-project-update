@@ -20,3 +20,6 @@ create policy nexxa_files_delete on storage.objects for delete to anon, authenti
 
 -- Editable checklist per meeting (added 10 Dec 2026)
 alter table public.meetings add column if not exists items jsonb not null default '[]';
+
+-- Tasks taken off a meeting agenda (added 10 Dec 2026)
+alter table public.meetings add column if not exists hide jsonb not null default '[]';
