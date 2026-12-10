@@ -103,6 +103,8 @@ tr.mh small{font-weight:400;margin-left:6px}
 .gt{width:max-content;min-width:100%}
 .gr{display:grid;grid-template-columns:280px var(--tl);border-bottom:1px solid var(--line)}
 .gr .t{position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.tt{display:flex;gap:10px;align-items:flex-start}
+.gr .t b.dn{color:var(--mute)}
 .gr .t b{display:block;font-weight:500;font-size:14px;line-height:1.35}
 .gr .t small{color:var(--mute);font-size:12px}
 .gh,.gh .t{background:var(--soft);color:var(--mute);font-size:13px}
@@ -124,6 +126,7 @@ tr.mh small{font-weight:400;margin-left:6px}
 .legend span{display:flex;align-items:center;gap:6px}
 .lp{width:22px;height:11px;border:1.5px solid var(--blue);border-radius:3px;background:#1d9bf022}
 .la{width:22px;height:8px;border-radius:3px;background:var(--blue)}
+.la.st2{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)}
 .lf{width:2px;height:14px;background:var(--amber)}.ln{width:2px;height:14px;background:var(--red)}
 /* fridays */
 .list{display:flex;flex-direction:column;gap:12px}
@@ -215,7 +218,7 @@ dialog .r .del{margin-right:auto}
   </div>
   <div class="tool" id="tool">
    <label class="search"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" type="search" placeholder="ค้นหางาน หรือชื่อไฟล์" aria-label="ค้นหางาน"></label>
-   <div class="legend" id="legend" hidden><span><i class="lp"></i>แผน</span><span><i class="la"></i>ทำจริง</span><span><i class="lf"></i>ศุกร์คุยอาจารย์</span><span><i class="ln"></i>วันนี้</span></div>
+   <div class="legend" id="legend" hidden><span><i class="lp"></i>แผน</span><span><i class="la"></i>ทำจริง (เสร็จแล้ว)</span><span><i class="la st2"></i>กำลังทำ ถึงวันนี้</span><span><i class="lf"></i>ศุกร์คุยอาจารย์</span><span><i class="ln"></i>วันนี้</span></div>
    <button class="blue" id="add" type="button"><svg class="i" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>เพิ่มงาน</button>
   </div>
   <section id="v-list"></section>
@@ -323,7 +326,7 @@ function timeline(){
  const body=rows.map(t=>{const col=(G[t.g]||G.doc)[1];
   const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}22" title="แผน ${fr(t.ps,t.pe)}"></i>`;
   let ab='';if(t.as){const end=t.ae||(TODAY>t.as?TODAY:t.as);ab=`<i class="ab${t.ae?'':' open'}" style="left:${dd(O,t.as)*PX}px;width:${(dd(t.as,end)+1)*PX}px;background-color:${col}" title="ทำจริง ${fr(t.as,t.ae)}"></i>`}
-  return `<div class="gr"><div class="t" data-edit="${esc(t.id)}"><b>${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
+  return `<div class="gr"><div class="t" data-edit="${esc(t.id)}" title="กดเพื่อแก้วันที่"><div class="tt">${tick(t)}<div><b class="${t.s==='done'?'dn':''}">${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div></div></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
  $('#v-timeline').innerHTML=`<div class="gbox" style="--tl:${W}px"><div class="gt"><div class="gr gh"><div class="t">งาน</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div>`;
 }
 
