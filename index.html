@@ -130,13 +130,28 @@ tr.mh small{font-weight:400;margin-left:6px}
 .lf{width:2px;height:14px;background:var(--amber)}.ln{width:2px;height:14px;background:var(--red)}
 /* fridays */
 .list{display:flex;flex-direction:column;gap:12px}
-.mt{display:grid;grid-template-columns:96px minmax(0,1.25fr) minmax(0,1fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.mt{display:grid;grid-template-columns:140px minmax(0,1.25fr) minmax(0,1fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
 .mt.now{border-color:var(--blue);box-shadow:0 0 0 3px #1d9bf01f}
 .dt{display:flex;flex-direction:column;line-height:1.1}
 .dt b{font-size:38px;font-weight:600;letter-spacing:-.02em}
 .dt span{font-size:15px;margin-top:4px}
 .dt small{color:var(--mute);font-size:12px;margin-top:6px}
 .mt h3{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+.mf{width:100%;font:inherit;font-size:16px;font-weight:600;line-height:1.45;border:1px solid transparent;border-radius:8px;padding:4px 8px;margin:-4px -8px 0;background:none;color:var(--ink)}
+.mf:hover{border-color:var(--line)}.mf:focus{border-color:var(--blue);background:#fff}
+.sech{display:flex;align-items:center;gap:6px;margin:14px 0 6px}
+.sech input{flex:1;font:inherit;font-size:13px;font-weight:600;color:var(--mute);border:1px solid transparent;border-radius:6px;padding:4px 6px;margin-left:-6px;background:none}
+.sech input:hover{border-color:var(--line)}.sech input:focus{border-color:var(--blue);background:#fff;color:var(--ink)}
+.sech .x,.mdel{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--gray);display:grid;place-items:center;flex:none}
+.sech .x:hover,.mdel:hover{background:#fdecec;color:var(--red)}
+.mdel{width:auto;margin-top:12px;padding:0 8px;display:flex;align-items:center;gap:4px;font-size:12px}
+.mdel.arm{background:#fdecec;color:var(--red)}
+.cladd.secadd{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.addb{display:flex;align-items:center;gap:6px;margin-top:12px;border-style:dashed}
+.col .addb{width:100%;justify-content:center;margin-top:8px;background:transparent}
+.madd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px dashed #cdd1d8;border-radius:12px;padding:14px 18px;background:var(--soft)}
+.madd b{font-weight:600}.madd input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;font:inherit}
+.madd input[type=text]{flex:1;min-width:200px}.madd .btn{display:flex;align-items:center;gap:4px}
 .mt h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:500}
 .mt ul{margin:0;padding-left:18px;font-size:14px}
 .ag{display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -197,12 +212,12 @@ dialog .r .del{margin-right:auto}
 .cladd .btn{min-height:38px;padding:0 14px;display:flex;align-items:center;gap:4px}
 .add2{background:var(--blue);color:#fff}
 .chg{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:12px;color:var(--mute)}
-.chg input{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;min-height:36px;max-width:150px;background:#fff;color:var(--ink)}
+.chg input{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;min-height:36px;width:100%;max-width:150px;background:#fff;color:var(--ink)}
 .mv{color:#b07a0a!important}
 .up:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 .nt .r{justify-content:flex-start}
 [hidden]{display:none!important}
-@media(max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .black{grid-column:1/-1;justify-self:start}.mt{grid-template-columns:80px minmax(0,1fr)}.mt .nt{grid-column:2}}
+@media(max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .black{grid-column:1/-1;justify-self:start}.mt{grid-template-columns:130px minmax(0,1fr)}.mt .nt{grid-column:2}}
 @media(max-width:900px){body{padding:0}.app{grid-template-columns:minmax(0,1fr);border-radius:0;min-height:100vh}.side{border-right:0;border-bottom:1px solid var(--line)}.navs,.m1{display:none}.cats{display:flex;overflow-x:auto;gap:6px}.nav{flex:none;width:auto}.mini{display:none}.board{grid-template-columns:repeat(4,minmax(260px,82vw));scroll-snap-type:x mandatory}.col{scroll-snap-align:start}}
 @media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)}.mt{grid-template-columns:minmax(0,1fr)}.mt .nt{grid-column:auto}.dt{flex-direction:row;align-items:baseline;gap:8px}.dt b{font-size:30px}.gr{grid-template-columns:170px var(--tl)}dialog form{grid-template-columns:1fr}.blue{margin-left:0}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.stack td:first-child{display:block}.stack td:first-child::before{content:none}.stack tr.mh td{display:block}.stack tr.mh td::before{content:none}}
@@ -270,7 +285,7 @@ const BUCKET='nexxa-files',MAXMB=50;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S=JSON.parse($('#state').textContent);S.files=[];
 const cl0=a=>(Array.isArray(a)?a:[]).map(x=>typeof x==='string'?{t:x,done:false}:{t:String(x&&x.t||''),done:!!(x&&x.done)});
-const norm=()=>{S.m.forEach((m,i)=>{m.id=m.id||'m'+(i+1);m.od=m.od||m.d;m.q=cl0(m.q);m.items=cl0(m.items);m.hide=Array.isArray(m.hide)?m.hide:[]});S.m.sort((a,b)=>a.d.localeCompare(b.d))};norm();
+const norm=()=>{S.m.forEach((m,i)=>{m.id=m.id||'m'+(i+1);m.od=m.od||m.d;m.q=cl0(m.q);const raw=Array.isArray(m.items)?m.items:[],isS=x=>x&&typeof x==='object'&&x.sec!==undefined;m.secs=(Array.isArray(m.secs)?m.secs:[]).concat(raw.filter(isS).map(x=>({h:x.sec,L:x.L}))).map(s=>({h:String(s.h||''),L:cl0(s.L)}));m.items=cl0(raw.filter(x=>!isS(x)));m.f=m.f||'';m.hide=Array.isArray(m.hide)?m.hide:[]});S.m.sort((a,b)=>a.d.localeCompare(b.d))};norm();
 const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสฯ','ศุกร์','เสาร์'];
 const G={vision:['OpenCV','#e8478b'],hw:['ฮาร์ดแวร์','#f08c3a'],ai:['AI','#7b5cf5'],app:['เว็บ/แอป','#1d9bf0'],data:['ข้อมูล','#14a39a'],test:['ทดสอบ','#8a9a1e'],doc:['เอกสาร','#c99312']};
 const IC={
@@ -327,14 +342,14 @@ function list(){
  rows.forEach(t=>{const d=D(t.ps),k=d.getFullYear()+'-'+d.getMonth();
   if(k!==m){m=k;const n=rows.filter(x=>{const y=D(x.ps);return y.getFullYear()+'-'+y.getMonth()===k}).length;html+=`<tr class="mh"><td colspan="7">${TMF[d.getMonth()]} ${d.getFullYear()+543}<small>${n} งาน</small></td></tr>`}
   html+=`<tr class="row" data-edit="${esc(t.id)}"><td class="tkc">${tick(t)}</td><td><b>${esc(t.t)}</b><small>${esc(t.d)}</small></td><td data-l="หมวด">${tag(t.g)}</td><td class="nw" data-l="แผน">${fr(t.ps,t.pe)}</td><td class="nw" data-l="ทำจริง">${act(t)}</td><td data-l="เทียบแผน">${diff(t)}</td><td data-l="สถานะ">${st(t.s)}</td></tr>`});
- $('#v-list').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th><span class="vh">เสร็จ</span></th><th>งาน</th><th>หมวด</th><th>แผน</th><th>ทำจริง</th><th>เทียบแผน</th><th>สถานะ</th></tr></thead><tbody>${html||'<tr><td colspan="7" class="empty">ไม่พบงานที่ค้นหา</td></tr>'}</tbody></table></div>`;
+ $('#v-list').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th><span class="vh">เสร็จ</span></th><th>งาน</th><th>หมวด</th><th>แผน</th><th>ทำจริง</th><th>เทียบแผน</th><th>สถานะ</th></tr></thead><tbody>${html||'<tr><td colspan="7" class="empty">ไม่พบงานที่ค้นหา</td></tr>'}</tbody></table></div><button type="button" class="btn ghost addb" data-new="todo">${plus}เพิ่มงาน</button>`;
 }
 
 function board(){
  const rows=vis();
  $('#v-board').innerHTML=`<div class="board">${Object.keys(ST).map(k=>{const L=rows.filter(t=>t.s===k);
   return `<div class="col" data-s="${k}"><div class="ch" style="color:${ST[k][1]}">${IC[k]}${ST[k][0]}<span class="n">${L.length}</span><button class="plus" type="button" data-new="${k}" aria-label="เพิ่มงานใน ${ST[k][0]}">+</button></div>${L.map(t=>
-   `<article class="card" draggable="true" data-id="${esc(t.id)}"><div class="h">${tick(t)}<h3>${esc(t.t)}</h3><button class="more" type="button" data-edit="${esc(t.id)}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><p>${esc(t.d)}</p><div class="dl">${cal}แผน ${fr(t.ps,t.pe)} ${D(t.pe).getFullYear()+543}</div><div class="f"><span>จริง ${act(t)}</span>${diff(t)}${tag(t.g)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}</div>`}).join('')}</div>`;
+   `<article class="card" draggable="true" data-id="${esc(t.id)}"><div class="h">${tick(t)}<h3>${esc(t.t)}</h3><button class="more" type="button" data-edit="${esc(t.id)}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><p>${esc(t.d)}</p><div class="dl">${cal}แผน ${fr(t.ps,t.pe)} ${D(t.pe).getFullYear()+543}</div><div class="f"><span>จริง ${act(t)}</span>${diff(t)}${tag(t.g)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}<button type="button" class="btn ghost addb" data-new="${k}">${plus}เพิ่มงาน</button></div>`}).join('')}</div>`;
 }
 
 function timeline(){
@@ -342,18 +357,18 @@ function timeline(){
  for(let d=D(O);d<=D(E);d.setDate(d.getDate()+1)){const s=iso(d),x=dd(O,s)*PX;
   if(d.getDate()===1||s===O)mo+=`<span style="left:${x}px">${TMF[d.getMonth()]} ${d.getFullYear()+543}</span>`;
   if(d.getDay()===1)wk+=`<span style="left:${x}px">${d.getDate()}</span>`}
- S.m.forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="${wd(m.d)} ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
+ S.m.filter(m=>m.d>=O&&m.d<=E).forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="${wd(m.d)} ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
  const nowx=TODAY>=O&&TODAY<=E?`<i class="nl" style="left:${dd(O,TODAY)*PX+PX/2-1}px"></i>`:'';
  const body=rows.map(t=>{const col=(G[t.g]||G.doc)[1];
   const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}22" title="แผน ${fr(t.ps,t.pe)}"></i>`;
   let ab='';if(t.as){const end=t.ae||(TODAY>t.as?TODAY:t.as);ab=`<i class="ab${t.ae?'':' open'}" style="left:${dd(O,t.as)*PX}px;width:${(dd(t.as,end)+1)*PX}px;background-color:${col}" title="ทำจริง ${fr(t.as,t.ae)}"></i>`}
   return `<div class="gr"><div class="t" data-edit="${esc(t.id)}" title="กดเพื่อแก้วันที่"><div class="tt">${tick(t)}<div><b class="${t.s==='done'?'dn':''}">${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div></div></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
- $('#v-timeline').innerHTML=`<div class="gbox" style="--tl:${W}px"><div class="gt"><div class="gr gh"><div class="t">งาน</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div>`;
+ $('#v-timeline').innerHTML=`<div class="gbox" style="--tl:${W}px"><div class="gt"><div class="gr gh"><div class="t">งาน</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div><button type="button" class="btn ghost addb" data-new="todo">${plus}เพิ่มงาน</button>`;
 }
 
-function cl(m,i,key,title,ph){
- const L=m[key]||[],done=L.filter(x=>x.done).length;
- return `<h4>${title}${L.length?` (${done}/${L.length})`:''}</h4><div class="cl">${L.map((r,j)=>`<div class="cli"><input type="checkbox" class="tk" data-clk="${i}|${key}|${j}"${r.done?' checked':''} aria-label="เสร็จ: ${esc(r.t)}"><input class="clt${r.done?' dn':''}" value="${esc(r.t)}" data-clt="${i}|${key}|${j}" aria-label="แก้ข้อความ"><button type="button" class="x" data-cldel="${i}|${key}|${j}" aria-label="ลบ ${esc(r.t)}" title="ลบรายการนี้">${trash}</button></div>`).join('')}<form class="cladd" data-cladd="${i}|${key}"><input placeholder="${ph}" aria-label="${ph}"><button class="btn add2" type="submit" title="เพิ่มรายการ">${plus}เพิ่ม</button></form></div>`;
+function cl(m,i,key,title,ph,head){
+ const L=LS(m,key)||[],done=L.filter(x=>x.done).length;
+ return `${head||`<h4>${title}${L.length?` (${done}/${L.length})`:''}</h4>`}<div class="cl">${L.map((r,j)=>`<div class="cli"><input type="checkbox" class="tk" data-clk="${i}|${key}|${j}"${r.done?' checked':''} aria-label="เสร็จ: ${esc(r.t)}"><input class="clt${r.done?' dn':''}" value="${esc(r.t)}" data-clt="${i}|${key}|${j}" aria-label="แก้ข้อความ"><button type="button" class="x" data-cldel="${i}|${key}|${j}" aria-label="ลบ ${esc(r.t)}" title="ลบรายการนี้">${trash}</button></div>`).join('')}<form class="cladd" data-cladd="${i}|${key}"><input placeholder="${ph}" aria-label="${ph}"><button class="btn add2" type="submit" title="เพิ่มรายการ">${plus}เพิ่ม</button></form></div>`;
 }
 function fridays(){
  const nx=(S.m.find(m=>m.d>=TODAY)||{}).d;
@@ -363,12 +378,12 @@ function fridays(){
   const ag=ag0.filter(t=>!m.hide.includes(t.id)),nh=ag0.length-ag.length;
   const fs=S.files.filter(f=>f.meeting_id===m.id);
   const d=D(m.d),past=m.d<TODAY;
-  return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>${wd(m.d)} · ครั้งที่ ${i+1}</small>${m.d!==m.od?`<small class="mv">เลื่อนจาก ${wd(m.od)} ${f1(m.od)}</small>`:''}<label class="chg">เปลี่ยนวันคุย<input type="date" data-date="${i}" value="${m.d}" min="${O}" max="${E}"></label>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
-  <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)}) · ติ๊กเมื่อเสร็จ</h4><div class="ag">${ag.map(t=>`<label class="agi">${tick(t)}<span>${esc(t.t)}</span>${st(t.s)}${diff(t)}<button type="button" class="x" data-hide="${i}|${esc(t.id)}" title="เอาออกจากนัดนี้" aria-label="เอา ${esc(t.t)} ออกจากนัดนี้">${trash}</button></label>`).join('')||'<div>ไม่มีงานในรายการนี้</div>'}${nh?`<button type="button" class="lnk" data-unhide="${i}">แสดงงานที่เอาออก (${nh})</button>`:''}</div>${cl(m,i,'items','สิ่งที่ต้องเตรียม / ทำ','เพิ่มรายการ เช่น เตรียมสไลด์ รูปผลทดสอบ')}${cl(m,i,'q','คำถามถึงอาจารย์ · ติ๊กเมื่อถามแล้ว','เพิ่มคำถาม')}</div>
+  return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>${wd(m.d)} · ครั้งที่ ${i+1}</small>${m.d!==m.od?`<small class="mv">เลื่อนจาก ${wd(m.od)} ${f1(m.od)}</small>`:''}<label class="chg">เปลี่ยนวันคุย<input type="date" data-date="${i}" value="${m.d}" min="${O}"></label>${m.ok?'<span class="okb">คุยแล้ว</span>':''}<button type="button" class="mdel" data-mdel="${i}" title="ลบนัดนี้">${trash}ลบนัดนี้</button></div>
+  <div><input class="mf" data-mf="${i}" value="${esc(m.f)}" placeholder="หัวข้อที่จะคุยกับอาจารย์" aria-label="หัวข้อที่จะคุย ครั้งที่ ${i+1}">${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)}) · ติ๊กเมื่อเสร็จ</h4><div class="ag">${ag.map(t=>`<label class="agi">${tick(t)}<span>${esc(t.t)}</span>${st(t.s)}${diff(t)}<button type="button" class="x" data-hide="${i}|${esc(t.id)}" title="เอาออกจากนัดนี้" aria-label="เอา ${esc(t.t)} ออกจากนัดนี้">${trash}</button></label>`).join('')||'<div>ไม่มีงานในรายการนี้</div>'}<button type="button" class="lnk" data-addwk="${i}">+ เพิ่มงานในสัปดาห์นี้</button>${nh?` · <button type="button" class="lnk" data-unhide="${i}">แสดงงานที่เอาออก (${nh})</button>`:''}</div>${cl(m,i,'items','สิ่งที่ต้องเตรียม / ทำ','เพิ่มรายการ เช่น เตรียมสไลด์ รูปผลทดสอบ')}${cl(m,i,'q','คำถามถึงอาจารย์ · ติ๊กเมื่อถามแล้ว','เพิ่มคำถาม')}${m.secs.map((s,n)=>cl(m,i,'s'+n,'','เพิ่มรายการ',`<div class="sech"><input value="${esc(s.h)}" data-sech="${i}|${n}" aria-label="ชื่อหัวข้อ"><small>${s.L.length?`${s.L.filter(x=>x.done).length}/${s.L.length}`:''}</small><button type="button" class="x" data-secdel="${i}|${n}" title="ลบหัวข้อนี้" aria-label="ลบหัวข้อ ${esc(s.h)}">${trash}</button></div>`)).join('')}<form class="cladd secadd" data-secadd="${i}"><input placeholder="เพิ่มหัวข้อใหม่ เช่น ผลทดสอบที่จะโชว์" aria-label="ชื่อหัวข้อใหม่"><button class="btn add2" type="submit">${plus}เพิ่มหัวข้อ</button></form></div>
   <div class="nt"><label class="okl"><input type="checkbox" data-ok="${i}"${m.ok?' checked':''}>คุยกับอาจารย์แล้ว</label><h4 style="margin:0">อาจารย์แนะนำว่า</h4>${m.n&&!EDIT.has(m.id)?`<div class="nview">${esc(m.n)}</div><div class="r"><button class="btn ghost" type="button" data-editn="${i}">แก้ไขโน้ต</button><small class="nsaved">${m.nt?'บันทึกแล้ว '+stamp(m.nt):'บันทึกแล้ว'}</small></div>`:`<textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button>${m.n?`<button class="btn ghost" type="button" data-canceln="${i}">ยกเลิก</button>`:''}</div>`}
   <h4 style="margin:6px 0 0">ไฟล์แนบ ${fs.length?'('+fs.length+')':''}</h4><ul class="files">${fs.map(f=>`<li>${clip}<a href="${esc(f.local?f.url:pub(f.path))}" target="_blank" rel="noopener"${f.local?" download=\""+esc(f.name)+"\"":""}>${esc(f.name)}</a><small>${kb(f.size)}${f.local?" · ในเครื่องนี้":""}</small><button type="button" class="x" data-rm="${esc(f.id)}" aria-label="ลบไฟล์ ${esc(f.name)}" title="ลบไฟล์">${trash}</button></li>`).join('')}</ul>
   <label class="up">${clip}<span id="u-${i}">${SB?'แนบไฟล์ (ไม่เกิน '+MAXMB+' MB)':'แนบไฟล์ (ตอนนี้เก็บในเบราว์เซอร์นี้)'}</span><input type="file" multiple data-up="${i}"></label>
-  ${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}</div>`;
+  ${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}<form class="madd" id="madd"><b>เพิ่มนัดคุยอาจารย์</b><input type="date" id="madd-d" value="${nextFri()}" min="${O}" aria-label="วันนัด" required><input type="text" id="madd-f" placeholder="หัวข้อที่จะคุย" aria-label="หัวข้อที่จะคุย"><button class="btn" type="submit">${plus}เพิ่มนัด</button></form></div>`;
 }
 
 const VIEWS={list,board,timeline,fridays};
@@ -385,6 +400,9 @@ const SB=SB_KEY&&window.supabase?window.supabase.createClient(SB_URL,SB_KEY):nul
 const pub=p=>SB?SB.storage.from(BUCKET).getPublicUrl(p).data.publicUrl:'#';
 const sv=(cls,txt)=>{$('#sv').className='sv '+cls;$('#sv span').textContent=txt};
 const toRow=t=>({id:t.id,t:t.t,g:t.g,d:t.d||'',ps:t.ps,pe:t.pe,as_:t.as||null,ae:t.ae||null,s:t.s,ev:t.ev||'',updated_at:new Date().toISOString()});
+const itemsOut=m=>m.items.concat(m.secs.map(s=>({sec:s.h,L:s.L})));
+const mRow=m=>({id:m.id,d:m.d,od:m.od,f:m.f||'',q:m.q||[],items:itemsOut(m),hide:m.hide||[],n:m.n||'',ok:!!m.ok,hol:m.hol||null});
+const nextFri=()=>{const L=S.m.length?S.m[S.m.length-1].d:TODAY;const d=D(L>TODAY?L:TODAY);do d.setDate(d.getDate()+1);while(d.getDay()!==5);return iso(d)};
 const fromRow=r=>({id:r.id,t:r.t,g:r.g,d:r.d||'',ps:r.ps,pe:r.pe,as:r.as_||'',ae:r.ae||'',s:r.s,ev:r.ev||''});
 let busy=0;
 async function run(label,fn){
@@ -393,10 +411,10 @@ async function run(label,fn){
  catch(e){busy--;sv('warn','บันทึกไม่สำเร็จ: '+(e.message||e));load()}
 }
 const chk=r=>{if(r.error)throw r.error;return r};
-function local(){try{localStorage.setItem('nexxa-sched',JSON.stringify({v:S.v,at:Date.now(),tasks:S.tasks,m:S.m}));sv('warn','ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้')}catch(e){sv('warn','บันทึกไม่ได้')}}
+function local(){try{localStorage.setItem('nexxa-sched',JSON.stringify({v:S.v,at:Date.now(),tasks:S.tasks,m:S.m.map(m=>Object.assign({},m,{items:itemsOut(m),secs:undefined}))}));sv('warn','ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้')}catch(e){sv('warn','บันทึกไม่ได้')}}
 function saveTask(t){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('tasks').upsert(toRow(t))))}
 function delTask(id){S.tasks=S.tasks.filter(t=>t.id!==id);render();if(!SB)return local();run('กำลังลบ…',async()=>chk(await SB.from('tasks').delete().eq('id',id)))}
-function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({d:m.d,n:m.n,ok:m.ok,q:m.q,items:m.items,hide:m.hide,updated_at:new Date().toISOString()}).eq('id',m.id)))}
+function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({d:m.d,f:m.f,n:m.n,ok:m.ok,q:m.q,items:itemsOut(m),hide:m.hide,updated_at:new Date().toISOString()}).eq('id',m.id)))}
 /* attachments without Supabase: kept in this browser (IndexedDB) */
 let idbP=null;
 const idb=()=>idbP||(idbP=new Promise((res,rej)=>{const r=indexedDB.open("nexxa-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -412,7 +430,7 @@ async function load(){
   if(!a.data.length||!b.data.length){/* first run: fill the empty database from this browser's saved edits, else the built-in schedule */
    try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks;S.m=L.m;norm()}}catch(e){}
    if(!a.data.length)chk(await SB.from('tasks').upsert(S.tasks.map(toRow),{onConflict:'id',ignoreDuplicates:true}));
-   if(!b.data.length)chk(await SB.from('meetings').upsert(S.m.map(m=>({id:m.id,d:m.d,od:m.od,f:m.f,q:m.q||[],items:m.items||[],hide:m.hide||[],n:m.n||'',ok:!!m.ok,hol:m.hol||null})),{onConflict:'id',ignoreDuplicates:true}));
+   if(!b.data.length)chk(await SB.from('meetings').upsert(S.m.map(mRow),{onConflict:'id',ignoreDuplicates:true}));
   }
   if(a.data.length)S.tasks=a.data.map(fromRow);
   if(b.data.length){S.m=b.data.map(r=>({id:r.id,od:r.od,d:r.d,nt:r.updated_at,f:r.f,q:r.q,items:r.items,hide:r.hide,n:r.n||'',ok:!!r.ok,hol:r.hol||''}));norm()}
@@ -440,6 +458,18 @@ async function upload(i,files){
  }
  render();
 }
+function addMeet(d,f){
+ const m={id:'m'+Date.now().toString(36),d,od:d,f:f||'นัดคุยอาจารย์',q:[],items:[],secs:[],hide:[],n:'',ok:false,hol:''};
+ S.m.push(m);S.m.sort((a,b)=>a.d.localeCompare(b.d));render();
+ if(!SB)return local();run('กำลังเพิ่มนัด…',async()=>chk(await SB.from('meetings').insert(mRow(m))));
+}
+function delMeet(i){
+ const m=S.m[i];if(!m)return;const fs=S.files.filter(f=>f.meeting_id===m.id);
+ S.m.splice(i,1);S.files=S.files.filter(f=>f.meeting_id!==m.id);EDIT.delete(m.id);render();
+ fs.filter(f=>f.local).forEach(f=>idbDo("readwrite",s=>s.delete(f.id)).catch(()=>{}));
+ if(!SB)return local();
+ run('กำลังลบนัด…',async()=>{const p=fs.filter(f=>!f.local).map(f=>f.path);if(p.length)chk(await SB.storage.from(BUCKET).remove(p));chk(await SB.from('meetings').delete().eq('id',m.id))});
+}
 async function removeFile(id){
  const f=S.files.find(x=>x.id===id);if(!f)return;
  S.files=S.files.filter(x=>x!==f);render();
@@ -456,9 +486,9 @@ function setDone(t,on){
 const dlg=$('#dlg');let cur=null;
 $('#f-g').innerHTML=Object.keys(G).map(k=>`<option value="${k}">${G[k][0]}</option>`).join('');
 $('#f-s').innerHTML=Object.keys(ST).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('');
-function open(id,s){
+function open(id,s,day){
  cur=id?S.tasks.find(t=>t.id===id):null;
- const t=cur||{t:'',d:'',g:'doc',s:s||'todo',ps:TODAY,pe:TODAY,as:'',ae:'',ev:''};
+ const t=cur||{t:'',d:'',g:'doc',s:s||'todo',ps:day||TODAY,pe:day||TODAY,as:'',ae:'',ev:''};
  $('#dh').textContent=cur?'แก้ไขงาน':'เพิ่มงานใหม่';$('#f-del').hidden=!cur;
  ['t','d','g','s','ps','pe','as','ae','ev'].forEach(k=>$('#f-'+k).value=t[k]||'');
  dlg.showModal();
@@ -480,7 +510,7 @@ dlg.addEventListener('close',()=>{delete $('#f-del').dataset.arm;$('#f-del').tex
 /* events */
 document.addEventListener('click',e=>{
  if(e.target.closest('input,textarea,a')||(e.target.closest('label.agi,label.okl,label.up')&&!e.target.closest('button')))return;
- const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],[data-editn],[data-canceln],[data-cldel],[data-hide],[data-unhide],[data-new],[data-rm],#add');if(!b)return;
+ const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],[data-editn],[data-canceln],[data-cldel],[data-hide],[data-unhide],[data-new],[data-rm],[data-addwk],[data-secdel],[data-mdel],#add');if(!b)return;
  if(b.id==='add')return open(null);
  if(b.dataset.new)return open(null,b.dataset.new);
  if(b.dataset.v){location.hash=b.dataset.v;return}
@@ -489,17 +519,26 @@ document.addEventListener('click',e=>{
  if(b.dataset.edit)return open(b.dataset.edit);
  if(b.dataset.save){const i=+b.dataset.save,m=S.m[i];m.n=$('#n-'+i).value.trim();m.nt=new Date().toISOString();EDIT.delete(m.id);saveMeet(m);return}
  if(b.dataset.hide){e.preventDefault();const[i,id]=b.dataset.hide.split('|');const m=S.m[+i];if(!m.hide.includes(id))m.hide.push(id);saveMeet(m);return}
+ if(b.dataset.addwk!==undefined)return open(null,'todo',S.m[+b.dataset.addwk].d);
+ if(b.dataset.secdel){const[i,n]=b.dataset.secdel.split('|');const m=S.m[+i];if(b.dataset.arm){m.secs.splice(+n,1);saveMeet(m)}else{b.dataset.arm=1;b.style.background='#fdecec';b.style.color='var(--red)';b.title='กดอีกครั้งเพื่อลบหัวข้อนี้'}return}
+ if(b.dataset.mdel!==undefined){if(b.dataset.arm)return delMeet(+b.dataset.mdel);b.dataset.arm=1;b.classList.add('arm');b.lastChild.textContent='กดอีกครั้งเพื่อลบ';return}
  if(b.dataset.unhide){const m=S.m[+b.dataset.unhide];m.hide=[];saveMeet(m);return}
- if(b.dataset.cldel){const[i,k,j]=b.dataset.cldel.split('|');const m=S.m[+i];m[k].splice(+j,1);saveMeet(m);return}
+ if(b.dataset.cldel){const{m,L,j}=CL(b.dataset.cldel);L.splice(j,1);saveMeet(m);return}
  if(b.dataset.editn){const i=+b.dataset.editn;EDIT.add(S.m[i].id);render();const n=$('#n-'+i);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}return}
  if(b.dataset.canceln){EDIT.delete(S.m[+b.dataset.canceln].id);render();return}
 });
-const CL=s=>{const[i,k,j]=s.split('|');const m=S.m[+i];return {m,k,j:+j}};
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-cladd]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const{m,k}=CL(f.dataset.cladd+'|0');m[k].push({t:v,done:false});saveMeet(m);const n=document.querySelector('[data-cladd="'+f.dataset.cladd+'"] input');if(n)n.focus()});
+const LS=(m,k)=>/^s\d+$/.test(k)?(m.secs[+k.slice(1)]||{L:[]}).L:m[k];
+const CL=s=>{const[i,k,j]=s.split('|');const m=S.m[+i];return {m,k,j:+j,L:LS(m,k)}};
+document.addEventListener('submit',e=>{
+ if(e.target.id==='madd'){e.preventDefault();const d=$('#madd-d').value;if(d)addMeet(d,$('#madd-f').value.trim());return}
+ const sa=e.target.closest('[data-secadd]');if(sa){e.preventDefault();const v=sa.querySelector('input').value.trim();if(!v)return;const m=S.m[+sa.dataset.secadd];m.secs.push({h:v,L:[]});saveMeet(m);return}
+ const f=e.target.closest('[data-cladd]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const{m,L}=CL(f.dataset.cladd+'|0');L.push({t:v,done:false});saveMeet(m);const n=document.querySelector('[data-cladd="'+f.dataset.cladd+'"] input');if(n)n.focus()});
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.dataset.clk){const{m,k,j}=CL(el.dataset.clk);if(m[k][j]){m[k][j].done=el.checked;saveMeet(m)}return}
- if(el.dataset.clt){const{m,k,j}=CL(el.dataset.clt);const v=el.value.trim();if(!m[k][j])return;if(v)m[k][j].t=v;else m[k].splice(j,1);saveMeet(m);return}
+ if(el.dataset.clk){const{m,L,j}=CL(el.dataset.clk);if(L[j]){L[j].done=el.checked;saveMeet(m)}return}
+ if(el.dataset.clt){const{m,L,j}=CL(el.dataset.clt);const v=el.value.trim();if(!L[j])return;if(v)L[j].t=v;else L.splice(j,1);saveMeet(m);return}
+ if(el.dataset.mf!==undefined){const m=S.m[+el.dataset.mf];m.f=el.value.trim();saveMeet(m);return}
+ if(el.dataset.sech){const[i,n]=el.dataset.sech.split('|');const m=S.m[+i];if(m.secs[+n]){m.secs[+n].h=el.value.trim()||'หัวข้อใหม่';saveMeet(m)}return}
  if(el.dataset.done){const t=S.tasks.find(x=>x.id===el.dataset.done);if(t)setDone(t,el.checked);return}
  if(el.dataset.date!==undefined){const m=S.m[+el.dataset.date];if(!el.value||el.value===m.d)return;const n=$('#n-'+el.dataset.date);if(n)m.n=n.value;m.d=el.value;S.m.sort((a,b)=>a.d.localeCompare(b.d));saveMeet(m);return}
  if(el.dataset.ok!==undefined){const i=+el.dataset.ok;S.m[i].ok=el.checked;const n=$('#n-'+i);if(n)S.m[i].n=n.value;saveMeet(S.m[i]);return}
