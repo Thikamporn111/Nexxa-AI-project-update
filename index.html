@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ตารางงาน NEXXA</title>
-<meta name="claude:search" content="ตารางงานโครงงานหุ่นยนต์คัดกรองใบผัก NEXXA ช่วงพฤศจิกายน 2569 ถึงกลางกุมภาพันธ์ 2570 เทียบแผนกับวันที่เสร็จจริง มีมุมมองรายการ บอร์ดคัมบัง ไทม์ไลน์ และบันทึกการคุยกับอาจารย์ทุกวันศุกร์ หน้าตาเป็นแดชบอร์ดโทนสว่าง แถบเมนูด้านซ้าย การ์ดสีขาว คล้ายบอร์ดจัดการโปรเจกต์">
+<title>Nexxa AI project update</title>
+<link rel="icon" href="logo.png">
+<meta name="claude:search" content="ตารางงานโครงงานหุ่นยนต์คัดกรองใบผัก NEXXA ช่วงพฤศจิกายน 2569 ถึงกลางกุมภาพันธ์ 2570 เทียบแผนกับวันที่เสร็จจริง ติ๊กงานที่เสร็จ บันทึกการคุยกับอาจารย์ทุกวันศุกร์และแนบไฟล์ได้ หน้าตาเป็นแดชบอร์ดโทนสว่าง แถบเมนูด้านซ้าย การ์ดสีขาว คล้ายบอร์ดจัดการโปรเจกต์">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
@@ -25,6 +26,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1480px;margin:0 auto;background:var(--app);border-radius:14px;overflow:hidden;min-height:calc(100vh - 32px);box-shadow:0 1px 3px rgba(20,24,40,.06)}
 .side{background:var(--soft);padding:18px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:12px}
+.brand .logo{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
 .brand b{font-size:17px;display:block;line-height:1.2}
 .brand small{color:var(--mute);font-size:12px}
 .sec{display:flex;justify-content:space-between;color:var(--gray);font-size:12px;font-weight:600;margin:14px 8px 4px}
@@ -155,6 +157,27 @@ dialog .w{grid-column:1/-1}
 dialog input,dialog select,dialog textarea{border:1px solid var(--line);border-radius:9px;min-height:42px;padding:8px 10px;font-size:16px;color:var(--ink);background:#fff}
 dialog .r{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 dialog .r .del{margin-right:auto}
+.tk{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--green);cursor:pointer}
+.tkc{width:36px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.agi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:36px;cursor:pointer}
+.agi .dn{text-decoration:line-through;color:var(--mute)}
+.okl{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;width:max-content}
+.okl input{width:20px;height:20px;accent-color:var(--green)}
+.mt.met .okl{background:#e9f7f0;border-color:#bfe6d2;color:#1e8f5f}
+.okb{margin-top:10px;font-size:12px;font-weight:600;color:#1e8f5f;background:#e9f7f0;border-radius:6px;padding:3px 8px;width:max-content}
+.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.files li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.files a{color:var(--blue);text-decoration:none;flex:1;overflow-wrap:anywhere}
+.files a:hover{text-decoration:underline}
+.files small{color:var(--mute);white-space:nowrap}
+.files .x{width:34px;height:34px;border:0;border-radius:7px;background:none;color:var(--mute);font-size:16px;flex:none}
+.files .x:hover{background:#fdecec;color:var(--red)}
+.up{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px dashed #b9d9f5;border-radius:10px;color:var(--blue);background:#f3f9fe;cursor:pointer;font-size:14px;position:relative}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up.off{color:var(--gray);border-color:var(--line);background:var(--soft);cursor:not-allowed}
+.up:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.nt .r{justify-content:flex-start}
 [hidden]{display:none!important}
 @media(max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .black{grid-column:1/-1;justify-self:start}.mt{grid-template-columns:80px minmax(0,1fr)}.mt .nt{grid-column:2}}
 @media(max-width:900px){body{padding:0}.app{grid-template-columns:minmax(0,1fr);border-radius:0;min-height:100vh}.side{border-right:0;border-bottom:1px solid var(--line)}.navs,.m1{display:none}.cats{display:flex;overflow-x:auto;gap:6px}.nav{flex:none;width:auto}.mini{display:none}.board{grid-template-columns:repeat(4,minmax(260px,82vw));scroll-snap-type:x mandatory}.col{scroll-snap-align:start}}
@@ -166,7 +189,7 @@ dialog .r .del{margin-right:auto}
 <body>
 <div class="app">
  <aside class="side">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1d9bf0"/><path d="M18 7C11 12 9 18 10.5 26c7 .8 14-2.5 17-10.5-3-2.4-6-5.3-9.5-8.5z" fill="#fff"/><path d="M11 26.5C15 21 19 17.5 25 14.5" stroke="#1d9bf0" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>NEXXA</b><small>หุ่นยนต์คัดกรองใบผัก</small></div></div>
+  <div class="brand"><img class="logo" src="logo.png" alt="NEXXA AI" width="44" height="44" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><svg hidden width="44" height="44" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0f3b24"/><path d="M18 7C11 12 9 18 10.5 26c7 .8 14-2.5 17-10.5-3-2.4-6-5.3-9.5-8.5z" fill="#7ed957"/><path d="M11 26.5C15 21 19 17.5 25 14.5" stroke="#0f3b24" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>Nexxa AI</b><small>project update</small></div></div>
   <div class="sec m1">เมนู</div>
   <div class="navs">
    <button class="nav" data-v="list"><svg class="i" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg><span>รายการงาน</span></button>
@@ -179,7 +202,7 @@ dialog .r .del{margin-right:auto}
   <div class="mini" id="mini"></div>
  </aside>
  <main class="main">
-  <div class="crumb"><h1><svg class="i" viewBox="0 0 20 20"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.5l2 2H16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>ตารางงานโครงงาน NEXXA</h1><div class="sv" id="sv"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
+  <div class="crumb"><h1><svg class="i" viewBox="0 0 20 20"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.5l2 2H16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>Nexxa AI project update</h1><div class="sv" id="sv"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
   <div class="strip" id="strip"></div>
   <div class="tabs">
    <button class="tab" data-v="list"><svg class="i" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg>รายการ</button>
@@ -196,7 +219,7 @@ dialog .r .del{margin-right:auto}
   <section id="v-board" hidden></section>
   <section id="v-timeline" hidden></section>
   <section id="v-fridays" hidden></section>
-  <p class="note">สถานะงาน ณ ศุกร์ 11 ธ.ค. 2569 สำหรับรายงานอาจารย์ แก้ได้ทุกช่องโดยกดที่งาน หรือลากการ์ดย้ายคอลัมน์</p>
+  <p class="note">ติ๊กช่องหน้างานเมื่อเสร็จ กดที่งานเพื่อแก้วันที่ ลากการ์ดย้ายคอลัมน์ได้ ข้อมูลและไฟล์แนบเก็บในฐานข้อมูล Supabase ทุกคนที่เปิดลิงก์เห็นข้อมูลเดียวกัน</p>
  </main>
 </div>
 <dialog id="dlg"><form id="frm" method="dialog">
@@ -214,12 +237,15 @@ dialog .r .del{margin-right:auto}
 </form></dialog>
 <script type="application/json" id="state" data-k>{"v":2,"at":0,"tasks":[{"id":"t1","t":"วางโครงงานและเลือกอุปกรณ์","g":"doc","d":"ศึกษาคู่มือคัดกรองใบผัก ขั้น 1–9, เลือก ESP32-CAM (OV2640) + ESP32 DevKit","ps":"2026-11-02","pe":"2026-11-06","as":"2026-11-02","ae":"2026-11-06","s":"done","ev":""},{"id":"t2","t":"ESP32-CAM ถ่ายรูปส่งผ่าน WiFi","g":"hw","d":"esp32cam_capture.ino, camera.py","ps":"2026-11-04","pe":"2026-11-13","as":"2026-11-05","ae":"2026-11-12","s":"done","ev":""},{"id":"t3","t":"ขั้น 1–3 เช็กเบลอ แสง และแก้สีด้วยการ์ดเทา","g":"vision","d":"quality.py, white_balance.py","ps":"2026-11-09","pe":"2026-11-17","as":"2026-11-10","ae":"2026-11-18","s":"done","ev":""},{"id":"t4","t":"ขั้น 4–5 แยกต้นผัก ตัดแสงสะท้อนและเงา หาใบอัตโนมัติ","g":"vision","d":"segmentation.py (กรอบ AUTO, NO_PLANT)","ps":"2026-11-16","pe":"2026-11-24","as":"2026-11-17","ae":"2026-11-24","s":"done","ev":""},{"id":"t5","t":"ขั้น 6–8 Lab a*b*, Morphology, แบ่ง 3 กลุ่ม","g":"vision","d":"color_analysis.py, cleanup.py, decision.py, pipeline.py","ps":"2026-11-23","pe":"2026-12-04","as":"2026-11-23","ae":"2026-12-04","s":"done","ev":""},{"id":"t6","t":"หน้ารายงานพร้อมรูป และบันทึก results.csv","g":"app","d":"report.py, storage.py, visualize.py (ดีไซน์ NEXXA)","ps":"2026-11-30","pe":"2026-12-11","as":"2026-12-01","ae":"","s":"review","ev":"ส่งให้อาจารย์ดูวันศุกร์ 11 ธ.ค."},{"id":"t7","t":"AI วิเคราะห์โรคใบด้วย Ollama + ค้นข้อมูลพืช","g":"ai","d":"ai_doctor.py, ollama_ai.py, web_search.py, plant_knowledge.py","ps":"2026-12-07","pe":"2026-12-18","as":"2026-12-07","ae":"","s":"doing","ev":""},{"id":"t10","t":"รถเดินตามเส้น หยุดที่สถานี RFID","g":"hw","d":"robot_line_rfid.ino, stations.py, robot_link.py","ps":"2026-12-07","pe":"2026-12-20","as":"2026-12-08","ae":"","s":"doing","ev":""},{"id":"t9","t":"ฐานข้อมูล NEXXA DATABASE (Supabase)","g":"data","d":"database.py, database/schema.sql, pending_upload","ps":"2026-12-14","pe":"2026-12-22","as":"","ae":"","s":"todo","ev":""},{"id":"t8","t":"แชต NEXXA พูดเสียงได้ ตอบตามภาษาที่เลือก","g":"ai","d":"mobile_chat.py, plant_faq.py","ps":"2026-12-16","pe":"2026-12-25","as":"","ae":"","s":"todo","ev":""},{"id":"t17","t":"เก็บชุดรูปใบผักจริงและติดป้าย ปกติ / เหลือง / ไหม้","g":"data","d":"เป้าหมายอย่างน้อย 200 รูป แยกตามสถานี","ps":"2026-12-21","pe":"2027-01-08","as":"","ae":"","s":"todo","ev":""},{"id":"t11","t":"ถ่ายรูปด้วยกล้องมือถือผ่าน HTTPS","g":"app","d":"phone_camera.py, phone_https.py (Android / iOS)","ps":"2026-12-21","pe":"2026-12-26","as":"","ae":"","s":"todo","ev":""},{"id":"t12","t":"หน้าจอสถานี: เลขสถานี ไอคอนแบต รายงานเฉพาะต้นผัก","g":"app","d":"station_ui.py, battery_monitor.py","ps":"2026-12-23","pe":"2026-12-30","as":"","ae":"","s":"todo","ev":""},{"id":"t19","t":"เขียนรูปเล่ม บทที่ 1–3","g":"doc","d":"บทนำ ทฤษฎี (Lab, Morphology) วิธีดำเนินงาน","ps":"2026-12-28","pe":"2027-01-22","as":"","ae":"","s":"todo","ev":""},{"id":"t13","t":"โค้ดหยุดหลบสิ่งกีดขวาง + แสดงระยะ ultrasonic","g":"hw","d":"robot_line_rfid.ino, คำสั่งทดสอบเซนเซอร์","ps":"2026-12-28","pe":"2027-01-02","as":"","ae":"","s":"todo","ev":""},{"id":"t14","t":"การ์ดแจ้งผลทาง LINE","g":"app","d":"ส่งผลตรวจใบผักเข้า LINE","ps":"2026-12-28","pe":"2027-01-03","as":"","ae":"","s":"todo","ev":""},{"id":"t16","t":"ต่อสาย HC-SR04 และทดสอบหยุดหน้าสิ่งกีดขวาง","g":"hw","d":"ทดสอบระยะหยุด 3 ระยะ บันทึกผล","ps":"2027-01-04","pe":"2027-01-08","as":"","ae":"","s":"todo","ev":""},{"id":"t18","t":"ขั้น 9 วัด Recall / Precision และปรับค่าเกณฑ์","g":"vision","d":"evaluate.py, config.py","ps":"2027-01-04","pe":"2027-01-15","as":"","ae":"","s":"todo","ev":""},{"id":"t20","t":"ทดสอบทั้งระบบ วิ่งครบทุกสถานี","g":"test","d":"รถ + กล้อง + OpenCV + AI + ฐานข้อมูล + LINE","ps":"2027-01-11","pe":"2027-01-22","as":"","ae":"","s":"todo","ev":""},{"id":"t21","t":"ความเสถียร: แบตเตอรี่ วิ่งต่อเนื่อง 30 นาที ส่งข้อมูลค้าง","g":"test","d":"battery_monitor.py, pending_upload.jsonl","ps":"2027-01-18","pe":"2027-01-27","as":"","ae":"","s":"todo","ev":""},{"id":"t15","t":"คู่มือใช้งาน คู่มือโค้ด และวิดีโอสอน","g":"doc","d":"docs/manual (PDF 2 เล่ม + MP4)","ps":"2027-01-25","pe":"2027-02-05","as":"","ae":"","s":"todo","ev":""},{"id":"t22","t":"ปรับหน้ารายงานและแชตตามคำแนะนำอาจารย์","g":"app","d":"report.py, mobile_chat.py","ps":"2027-01-25","pe":"2027-02-03","as":"","ae":"","s":"todo","ev":""},{"id":"t23","t":"เขียนรูปเล่ม บทที่ 4–5 ผลการทดลองและสรุป","g":"doc","d":"ตาราง Recall / Precision รูปผลจริง ปัญหาและข้อเสนอแนะ","ps":"2027-01-25","pe":"2027-02-05","as":"","ae":"","s":"todo","ev":""},{"id":"t24","t":"สไลด์ โปสเตอร์ และวิดีโอสาธิต","g":"doc","d":"ใช้รูปจาก output/overlay และวิดีโอรถวิ่งจริง","ps":"2027-02-01","pe":"2027-02-10","as":"","ae":"","s":"todo","ev":""},{"id":"t25","t":"ซ้อมนำเสนอ แก้ตามอาจารย์ และส่งฉบับสมบูรณ์","g":"doc","d":"ส่งรูปเล่ม + โค้ด + คู่มือ","ps":"2027-02-08","pe":"2027-02-12","as":"","ae":"","s":"todo","ev":""}],
 "m":[{"d":"2026-12-11","f":"ครั้งแรก: สรุปงานที่เสร็จ (OpenCV ขั้น 1–8) ส่งหน้ารายงานพร้อมรูปให้ตรวจ และอัปเดต AI วิเคราะห์ใบกับรถเดินตามเส้น RFID","q":["เกณฑ์ % ใบเหลือง/ไหม้ที่ใช้แบ่ง 3 กลุ่มเหมาะไหม","หน้ารายงานควรมีข้อมูลอะไรเพิ่ม","จำนวนสถานีและระยะทางที่ใช้สาธิตจริง"],"n":"","ok":false},{"d":"2026-12-18","f":"AI วิเคราะห์ใบเสร็จ รถหยุดที่สถานีได้ เริ่มฐานข้อมูลและแชต","q":["ควรมีฐานข้อมูลออนไลน์หรือเก็บในเครื่องพอ","อาจารย์อยากให้ทดสอบกับผักชนิดไหน"],"n":"","ok":false},{"d":"2026-12-25","f":"ฐานข้อมูล Supabase แชตเสียง NEXXA และเริ่มเก็บชุดรูป","q":["เกณฑ์ติดป้ายรูป ใครช่วยยืนยันว่าใบป่วยจริง"],"n":"","ok":false},{"d":"2027-01-01","f":"วันหยุดปีใหม่ ส่งความคืบหน้ากล้องมือถือและหน้าจอสถานีเป็นข้อความแทน","q":["ส่งโครงร่างบทที่ 1–3 ให้อาจารย์อ่านล่วงหน้า"],"n":"","ok":false,"hol":"วันขึ้นปีใหม่"},{"d":"2027-01-08","f":"หยุดหลบสิ่งกีดขวาง HC-SR04 การ์ด LINE และชุดรูปครบ","q":["ต้องเก็บรูปขั้นต่ำกี่รูป","รูปแบบรูปเล่มที่ภาควิชากำหนด"],"n":"","ok":false},{"d":"2027-01-15","f":"Recall / Precision หลังปรับค่า","q":["ค่า Recall ที่ยอมรับได้สำหรับใบป่วย"],"n":"","ok":false},{"d":"2027-01-22","f":"ผลทดสอบทั้งระบบ วิ่งครบทุกสถานี และส่งร่างบทที่ 1–3","q":["ขอความเห็นร่างบทที่ 1–3"],"n":"","ok":false},{"d":"2027-01-29","f":"ความเสถียรและแบตเตอรี่ เริ่มคู่มือและบทที่ 4–5","q":["ปัญหาที่เจอในสนามจริงควรใส่ในรายงานแค่ไหน"],"n":"","ok":false},{"d":"2027-02-05","f":"คู่มือใช้งาน บทที่ 4–5 ร่างสไลด์และโปสเตอร์","q":["เวลานำเสนอกี่นาที ใครเป็นกรรมการ"],"n":"","ok":false},{"d":"2027-02-12","f":"ซ้อมนำเสนอ ตรวจรูปเล่มฉบับสุดท้าย","q":["ยืนยันวันส่งและสิ่งที่ต้องส่ง"],"n":"","ok":false}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" data-k></script>
 <script data-k>
 {
+/* Supabase project "Nexxa update project". The publishable (anon) key is meant to be public. */
+const SB_URL='https://rnwyahcimnhrpgzylcad.supabase.co';
+const SB_KEY='';
+const BUCKET='nexxa-files',MAXMB=50;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const SRC=document.documentElement.cloneNode(true);
-SRC.querySelectorAll('script:not([data-k])').forEach(e=>e.remove());
-let S=JSON.parse($('#state').textContent);
+let S=JSON.parse($('#state').textContent);S.files=[];
 const G={vision:['OpenCV','#e8478b'],hw:['ฮาร์ดแวร์','#f08c3a'],ai:['AI','#7b5cf5'],app:['เว็บ/แอป','#1d9bf0'],data:['ข้อมูล','#14a39a'],test:['ทดสอบ','#8a9a1e'],doc:['เอกสาร','#c99312']};
 const IC={
  todo:'<svg class="i" viewBox="0 0 20 20" style="color:#9aa0ad"><circle cx="10" cy="10" r="7" stroke-dasharray="2.6 2.4"/></svg>',
@@ -235,16 +261,18 @@ const dd=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const O='2026-11-02',E='2027-02-14',TOT=dd(O,E)+1,PX=8,TODAY=iso(new Date());
 const f1=s=>{const d=D(s);return d.getDate()+' '+TM[d.getMonth()]};
-const fy=s=>{const d=D(s);return d.getDate()+' '+TM[d.getMonth()]+' '+(d.getFullYear()+543)};
 const fl=s=>{const d=D(s);return d.getDate()+' '+TMF[d.getMonth()]+' '+(d.getFullYear()+543)};
 const fr=(a,b)=>{if(!a)return '—';if(!b||a===b)return f1(a);const x=D(a),y=D(b);return x.getMonth()===y.getMonth()?x.getDate()+'–'+f1(b):f1(a)+' – '+f1(b)};
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const tag=g=>{const t=G[g]||G.doc;return `<span class="chip" style="color:${t[1]}"><i style="background:${t[1]}"></i>${esc(t[0])}</span>`};
 const st=s=>{const t=ST[s]||ST.todo;return `<span class="st" style="color:${t[1]}">${IC[s]||IC.todo}${t[0]}</span>`};
+const tick=t=>`<input type="checkbox" class="tk" data-done="${esc(t.id)}"${t.s==='done'?' checked':''} aria-label="เสร็จแล้ว: ${esc(t.t)}" title="ติ๊กเมื่อเสร็จ">`;
 const diff=t=>{
  if(t.ae){const n=dd(t.pe,t.ae);return n>0?`<span class="df late">ช้า ${n} วัน</span>`:n<0?`<span class="df early">เร็ว ${-n} วัน</span>`:`<span class="df ok">ตรงแผน</span>`}
  const n=dd(t.pe,TODAY);return n>0?`<span class="df late">เลยกำหนด ${n} วัน</span>`:`<span class="df ok">เหลือ ${-n} วัน</span>`};
-const act=t=>`<span class="${t.est?'est':''}" title="${esc(t.ev)}">${t.est?'~ ':''}${!t.as?'ยังไม่เริ่ม':!t.ae?'เริ่ม '+f1(t.as)+' · ยังไม่เสร็จ':fr(t.as,t.ae)}</span>`;
+const act=t=>`<span title="${esc(t.ev)}">${!t.as?'ยังไม่เริ่ม':!t.ae?'เริ่ม '+f1(t.as)+' · ยังไม่เสร็จ':fr(t.as,t.ae)}</span>`;
 const cal='<svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>';
+const clip='<svg class="i" viewBox="0 0 20 20"><path d="M14.5 9.5l-5 5a3.2 3.2 0 0 1-4.5-4.5l5.5-5.5a2.1 2.1 0 0 1 3 3L8 13a1 1 0 0 1-1.5-1.5l5-5"/></svg>';
 let F={g:'all',q:''},V='board';
 const vis=()=>S.tasks.filter(t=>(F.g==='all'||t.g===F.g)&&(!F.q||(t.t+' '+t.d).toLowerCase().includes(F.q))).sort((a,b)=>a.ps.localeCompare(b.ps)||a.pe.localeCompare(b.pe));
 
@@ -258,7 +286,7 @@ function side(){
  const nx=S.m.find(m=>m.d>=TODAY),last=S.tasks.reduce((a,t)=>t.pe>a?t.pe:a,'');
  const doing=S.tasks.filter(t=>t.s==='doing'||t.s==='review').length;
  $('#strip').innerHTML=`<div><small>สถานะโครงงาน</small><span class="pill">${IC.doing}กำลังดำเนินการ</span></div>
- <div><small>กำหนดส่งฉบับสมบูรณ์</small><strong>${fl(last)}</strong></div>
+ <div><small>กำหนดส่งฉบับสมบูรณ์</small><strong>${last?fl(last):'—'}</strong></div>
  <div><small>ความคืบหน้า</small><strong>${done}/${tot} งาน (${p}%)</strong></div>
  <div><small>ระหว่างทำ / รอตรวจ</small><strong>${doing} งาน · ยังไม่เริ่ม ${S.tasks.filter(t=>t.s==='todo').length}</strong></div>
  ${nx?`<button class="black" type="button" data-v="fridays">${IC.review.replace('#1d9bf0','#fff')}คุยอาจารย์ ศุกร์ ${f1(nx.d)}${nx.d===TODAY?' (วันนี้)':' (อีก '+dd(TODAY,nx.d)+' วัน)'}</button>`:''}`;
@@ -267,16 +295,16 @@ function side(){
 function list(){
  const rows=vis();let html='',m='';
  rows.forEach(t=>{const d=D(t.ps),k=d.getFullYear()+'-'+d.getMonth();
-  if(k!==m){m=k;const n=rows.filter(x=>{const y=D(x.ps);return y.getFullYear()+'-'+y.getMonth()===k}).length;html+=`<tr class="mh"><td colspan="6">${TMF[d.getMonth()]} ${d.getFullYear()+543}<small>${n} งาน</small></td></tr>`}
-  html+=`<tr class="row" data-edit="${t.id}"><td><b>${esc(t.t)}</b><small>${esc(t.d)}</small></td><td data-l="หมวด">${tag(t.g)}</td><td class="nw" data-l="แผน">${fr(t.ps,t.pe)}</td><td class="nw" data-l="ทำจริง">${act(t)}</td><td data-l="เทียบแผน">${diff(t)}</td><td data-l="สถานะ">${st(t.s)}</td></tr>`});
- $('#v-list').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>งาน</th><th>หมวด</th><th>แผน</th><th>ทำจริง</th><th>เทียบแผน</th><th>สถานะ</th></tr></thead><tbody>${html||'<tr><td colspan="6" class="empty">ไม่พบงานที่ค้นหา</td></tr>'}</tbody></table></div>`;
+  if(k!==m){m=k;const n=rows.filter(x=>{const y=D(x.ps);return y.getFullYear()+'-'+y.getMonth()===k}).length;html+=`<tr class="mh"><td colspan="7">${TMF[d.getMonth()]} ${d.getFullYear()+543}<small>${n} งาน</small></td></tr>`}
+  html+=`<tr class="row" data-edit="${esc(t.id)}"><td class="tkc">${tick(t)}</td><td><b>${esc(t.t)}</b><small>${esc(t.d)}</small></td><td data-l="หมวด">${tag(t.g)}</td><td class="nw" data-l="แผน">${fr(t.ps,t.pe)}</td><td class="nw" data-l="ทำจริง">${act(t)}</td><td data-l="เทียบแผน">${diff(t)}</td><td data-l="สถานะ">${st(t.s)}</td></tr>`});
+ $('#v-list').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th><span class="vh">เสร็จ</span></th><th>งาน</th><th>หมวด</th><th>แผน</th><th>ทำจริง</th><th>เทียบแผน</th><th>สถานะ</th></tr></thead><tbody>${html||'<tr><td colspan="7" class="empty">ไม่พบงานที่ค้นหา</td></tr>'}</tbody></table></div>`;
 }
 
 function board(){
  const rows=vis();
  $('#v-board').innerHTML=`<div class="board">${Object.keys(ST).map(k=>{const L=rows.filter(t=>t.s===k);
   return `<div class="col" data-s="${k}"><div class="ch" style="color:${ST[k][1]}">${IC[k]}${ST[k][0]}<span class="n">${L.length}</span><button class="plus" type="button" data-new="${k}" aria-label="เพิ่มงานใน ${ST[k][0]}">+</button></div>${L.map(t=>
-   `<article class="card" draggable="true" data-id="${t.id}"><div class="h"><h3>${esc(t.t)}</h3><button class="more" type="button" data-edit="${t.id}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><p>${esc(t.d)}</p><div class="dl">${cal}แผน ${fr(t.ps,t.pe)} ${D(t.pe).getFullYear()+543}</div><div class="f"><span>จริง ${act(t)}</span>${diff(t)}${tag(t.g)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}</div>`}).join('')}</div>`;
+   `<article class="card" draggable="true" data-id="${esc(t.id)}"><div class="h">${tick(t)}<h3>${esc(t.t)}</h3><button class="more" type="button" data-edit="${esc(t.id)}" aria-label="แก้ไข ${esc(t.t)}">⋯</button></div><p>${esc(t.d)}</p><div class="dl">${cal}แผน ${fr(t.ps,t.pe)} ${D(t.pe).getFullYear()+543}</div><div class="f"><span>จริง ${act(t)}</span>${diff(t)}${tag(t.g)}</div></article>`).join('')||'<div class="empty">ลากการ์ดมาวางที่นี่</div>'}</div>`}).join('')}</div>`;
 }
 
 function timeline(){
@@ -289,7 +317,7 @@ function timeline(){
  const body=rows.map(t=>{const col=(G[t.g]||G.doc)[1];
   const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}22" title="แผน ${fr(t.ps,t.pe)}"></i>`;
   let ab='';if(t.as){const end=t.ae||(TODAY>t.as?TODAY:t.as);ab=`<i class="ab${t.ae?'':' open'}" style="left:${dd(O,t.as)*PX}px;width:${(dd(t.as,end)+1)*PX}px;background-color:${col}" title="ทำจริง ${fr(t.as,t.ae)}"></i>`}
-  return `<div class="gr"><div class="t" data-edit="${t.id}"><b>${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
+  return `<div class="gr"><div class="t" data-edit="${esc(t.id)}"><b>${esc(t.t)}</b><small>แผน ${fr(t.ps,t.pe)} · จริง ${act(t)} · ${diff(t)}</small></div><div class="lane">${fri}${nowx}${pb}${ab}</div></div>`}).join('');
  $('#v-timeline').innerHTML=`<div class="gbox" style="--tl:${W}px"><div class="gt"><div class="gr gh"><div class="t">งาน</div><div class="lane"><div class="mo">${mo}</div><div class="wk">${wk}</div></div></div>${body||'<p class="empty">ไม่พบงานที่ค้นหา</p>'}</div></div>`;
 }
 
@@ -298,10 +326,14 @@ function fridays(){
  $('#v-fridays').innerHTML=`<div class="list">${S.m.map((m,i)=>{
   const a=iso(new Date(D(m.d).getTime()-6*864e5));
   const ag=S.tasks.filter(t=>(t.ae&&t.ae>=a&&t.ae<=m.d)||(!t.ae&&t.pe>=a&&t.pe<=m.d)||(t.ps<=m.d&&t.pe>=m.d&&t.s!=='done')).sort((x,y)=>x.pe.localeCompare(y.pe));
+  const fs=S.files.filter(f=>f.meeting_d===m.d);
   const d=D(m.d),past=m.d<TODAY;
-  return `<article class="mt${m.d===nx?' now':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small></div>
-  <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)})</h4><div class="ag">${ag.map(t=>`<div>${st(t.s)}<span>${esc(t.t)}</span>${diff(t)}</div>`).join('')||'<div>ไม่มีงานครบกำหนดในสัปดาห์นี้</div>'}</div><h4>คำถามถึงอาจารย์</h4><ul>${m.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  <div class="nt"><h4 style="margin:0">อาจารย์แนะนำว่า</h4><textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><label><input type="checkbox" id="k-${i}" data-ok="${i}"${m.ok?' checked':''}>คุยแล้ว</label><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button></div>${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}</div>`;
+  return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
+  <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)}) · ติ๊กเมื่อเสร็จ</h4><div class="ag">${ag.map(t=>`<label class="agi">${tick(t)}<span class="${t.s==='done'?'dn':''}">${esc(t.t)}</span>${st(t.s)}${diff(t)}</label>`).join('')||'<div>ไม่มีงานครบกำหนดในสัปดาห์นี้</div>'}</div><h4>คำถามถึงอาจารย์</h4><ul>${(m.q||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="nt"><label class="okl"><input type="checkbox" data-ok="${i}"${m.ok?' checked':''}>คุยกับอาจารย์แล้ว</label><h4 style="margin:0">อาจารย์แนะนำว่า</h4><textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button></div>
+  <h4 style="margin:6px 0 0">ไฟล์แนบ ${fs.length?'('+fs.length+')':''}</h4><ul class="files">${fs.map(f=>`<li>${clip}<a href="${esc(pub(f.path))}" target="_blank" rel="noopener">${esc(f.name)}</a><small>${kb(f.size)}</small><button type="button" class="x" data-rm="${esc(f.id)}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button></li>`).join('')}</ul>
+  <label class="up${SB?'':' off'}">${clip}<span id="u-${i}">${SB?'อัปโหลดไฟล์ (ไม่เกิน '+MAXMB+' MB)':'อัปโหลดได้เมื่อเชื่อม Supabase'}</span><input type="file" multiple data-up="${i}"${SB?'':' disabled'}></label>
+  ${past&&!m.ok&&!m.n?'<small class="hol">ผ่านไปแล้ว ยังไม่มีบันทึก</small>':''}</div></article>`}).join('')}</div>`;
 }
 
 const VIEWS={list,board,timeline,fridays};
@@ -313,23 +345,60 @@ function render(){
  VIEWS[V]();
 }
 
-/* saving: inside Claude the page republishes itself; elsewhere (GitHub Pages) it keeps edits in this browser */
-let art,ready=false,pend=false,tm;
+/* storage: Supabase when the key is set, otherwise this browser only */
+const SB=SB_KEY&&window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const pub=p=>SB?SB.storage.from(BUCKET).getPublicUrl(p).data.publicUrl:'#';
 const sv=(cls,txt)=>{$('#sv').className='sv '+cls;$('#sv span').textContent=txt};
-function html(){const c=SRC.cloneNode(true);c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
-function persist(){
- S.at=Date.now();
- if(!ready){pend=true;sv('busy','รอเชื่อมต่อเพื่อบันทึก…');return}
- if(!art){try{localStorage.setItem('nexxa-sched',JSON.stringify(S));sv('warn','บันทึกในเบราว์เซอร์นี้แล้ว')}catch(e){sv('warn','บันทึกไม่ได้')}return}
- clearTimeout(tm);sv('busy','กำลังบันทึก…');
- tm=setTimeout(()=>art.publish(html()).then(()=>sv('ok','บันทึกแล้ว')).catch(e=>{const c=String(e&&(e.code||e.message)||e);sv('warn',/not_(granted|writer)/.test(c)?'อ่านอย่างเดียว บันทึกไม่ได้':/conflict/.test(c)?'มีคนแก้พร้อมกัน โหลดใหม่แล้ว':'บันทึกไม่สำเร็จ')}),700);
+const toRow=t=>({id:t.id,t:t.t,g:t.g,d:t.d||'',ps:t.ps,pe:t.pe,as_:t.as||null,ae:t.ae||null,s:t.s,ev:t.ev||'',updated_at:new Date().toISOString()});
+const fromRow=r=>({id:r.id,t:r.t,g:r.g,d:r.d||'',ps:r.ps,pe:r.pe,as:r.as_||'',ae:r.ae||'',s:r.s,ev:r.ev||''});
+let busy=0;
+async function run(label,fn){
+ busy++;sv('busy',label);
+ try{await fn();busy--;if(!busy)sv('ok','บันทึกลงฐานข้อมูลแล้ว')}
+ catch(e){busy--;sv('warn','บันทึกไม่สำเร็จ: '+(e.message||e));load()}
 }
-function commit(){render();persist()}
-const ok=a=>{art=a;ready=true;
- if(!a){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v&&L.at>S.at){S=L;render()}}catch(e){}sv('warn','แก้ไขได้ บันทึกไว้ในเบราว์เซอร์นี้')}
- else sv('ok','พร้อมบันทึก');
- if(pend){pend=false;persist()}};
-try{if(window.claude&&window.claude.use)window.claude.use('artifact').then(ok,()=>ok(null));else setTimeout(()=>ok(null),0)}catch(e){ok(null)}
+const chk=r=>{if(r.error)throw r.error;return r};
+function local(){try{localStorage.setItem('nexxa-sched',JSON.stringify({v:S.v,at:Date.now(),tasks:S.tasks,m:S.m}));sv('warn','ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้')}catch(e){sv('warn','บันทึกไม่ได้')}}
+function saveTask(t){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('tasks').upsert(toRow(t))))}
+function delTask(id){S.tasks=S.tasks.filter(t=>t.id!==id);render();if(!SB)return local();run('กำลังลบ…',async()=>chk(await SB.from('tasks').delete().eq('id',id)))}
+function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({n:m.n,ok:m.ok,updated_at:new Date().toISOString()}).eq('d',m.d)))}
+async function load(){
+ if(!SB){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks;S.m=L.m}}catch(e){}sv('warn',SB_KEY?'โหลดไลบรารี Supabase ไม่ได้':'ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้');render();return}
+ sv('busy','กำลังโหลดจากฐานข้อมูล…');
+ try{
+  const[a,b,c]=await Promise.all([SB.from('tasks').select('*'),SB.from('meetings').select('*').order('d'),SB.from('meeting_files').select('*').order('created_at')]);
+  chk(a);chk(b);chk(c);
+  if(a.data.length)S.tasks=a.data.map(fromRow);
+  if(b.data.length)S.m=b.data.map(r=>({d:r.d,f:r.f,q:Array.isArray(r.q)?r.q:[],n:r.n||'',ok:!!r.ok,hol:r.hol||''}));
+  S.files=c.data;sv('ok','ข้อมูลล่าสุดจากฐานข้อมูล');
+ }catch(e){sv('warn','เชื่อมฐานข้อมูลไม่ได้: '+(e.message||e))}
+ render();
+}
+async function upload(i,files){
+ const m=S.m[i],lab=$('#u-'+i);let n=0;
+ for(const f of files){
+  if(f.size>MAXMB*1048576){sv('warn',f.name+' ใหญ่เกิน '+MAXMB+' MB');continue}
+  n++;if(lab)lab.textContent=`กำลังอัปโหลด ${n}/${files.length}: ${f.name}`;sv('busy','กำลังอัปโหลด…');
+  const ext=(f.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0].toLowerCase();
+  const path=`${m.d}/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
+  try{
+   chk(await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined,upsert:false}));
+   const r=chk(await SB.from('meeting_files').insert({meeting_d:m.d,name:f.name,path,size:f.size,mime:f.type||null}).select().single());
+   S.files.push(r.data);sv('ok','อัปโหลดแล้ว');
+  }catch(e){sv('warn','อัปโหลดไม่สำเร็จ: '+(e.message||e))}
+ }
+ render();
+}
+async function removeFile(id){
+ const f=S.files.find(x=>x.id===id);if(!f)return;
+ S.files=S.files.filter(x=>x!==f);render();
+ run('กำลังลบไฟล์…',async()=>{chk(await SB.storage.from(BUCKET).remove([f.path]));chk(await SB.from('meeting_files').delete().eq('id',id))});
+}
+function setDone(t,on){
+ if(on){t.s='done';if(!t.ae)t.ae=TODAY;if(!t.as)t.as=t.ae<TODAY?t.ae:TODAY}
+ else{t.s=t.as?'doing':'todo';t.ae=''}
+ saveTask(t);
+}
 
 /* edit dialog */
 const dlg=$('#dlg');let cur=null;
@@ -347,36 +416,43 @@ $('#frm').addEventListener('submit',e=>{
  const v={};['t','d','g','s','ps','pe','as','ae','ev'].forEach(k=>v[k]=$('#f-'+k).value.trim());
  if(v.pe<v.ps)v.pe=v.ps;
  if(v.s==='done'&&!v.ae)v.ae=TODAY;
+ if(v.s!=='done')v.ae='';
  if(v.s!=='todo'&&!v.as)v.as=v.ae&&v.ae<TODAY?v.ae:TODAY;
- if(cur){const was={as:cur.as,ae:cur.ae};Object.assign(cur,v);if(cur.est&&(was.as!==v.as||was.ae!==v.ae))delete cur.est}
- else S.tasks.push(Object.assign({id:'t'+Date.now().toString(36)},v));
- dlg.close();commit();
+ let t=cur;if(t)Object.assign(t,v);else{t=Object.assign({id:'t'+Date.now().toString(36)},v);S.tasks.push(t)}
+ dlg.close();saveTask(t);
 });
 $('#f-x').onclick=()=>dlg.close();
-$('#f-del').onclick=()=>{if(!cur)return;if($('#f-del').dataset.arm){S.tasks=S.tasks.filter(t=>t!==cur);dlg.close();commit()}else{$('#f-del').dataset.arm=1;$('#f-del').textContent='กดอีกครั้งเพื่อลบ'}};
+$('#f-del').onclick=()=>{if(!cur)return;if($('#f-del').dataset.arm){const id=cur.id;dlg.close();delTask(id)}else{$('#f-del').dataset.arm=1;$('#f-del').textContent='กดอีกครั้งเพื่อลบ'}};
 dlg.addEventListener('close',()=>{delete $('#f-del').dataset.arm;$('#f-del').textContent='ลบงาน'});
 
 /* events */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],[data-new],#add');if(!b)return;
+ if(e.target.closest('input,textarea,label.agi,label.okl,label.up,a'))return;
+ const b=e.target.closest('[data-v],[data-g],[data-edit],[data-save],[data-new],[data-rm],#add');if(!b)return;
  if(b.id==='add')return open(null);
  if(b.dataset.new)return open(null,b.dataset.new);
  if(b.dataset.v){location.hash=b.dataset.v;return}
  if(b.dataset.g){F.g=b.dataset.g;render();return}
+ if(b.dataset.rm){if(b.dataset.arm)return removeFile(b.dataset.rm);b.dataset.arm=1;b.textContent='ลบ?';return}
  if(b.dataset.edit)return open(b.dataset.edit);
- if(b.dataset.save){const i=+b.dataset.save;S.m[i].n=$('#n-'+i).value;commit()}
+ if(b.dataset.save){const i=+b.dataset.save;S.m[i].n=$('#n-'+i).value;saveMeet(S.m[i])}
 });
-document.addEventListener('change',e=>{const i=e.target.dataset.ok;if(i!==undefined){S.m[+i].ok=e.target.checked;S.m[+i].n=$('#n-'+i).value;commit()}});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.done){const t=S.tasks.find(x=>x.id===el.dataset.done);if(t)setDone(t,el.checked);return}
+ if(el.dataset.ok!==undefined){const i=+el.dataset.ok;S.m[i].ok=el.checked;const n=$('#n-'+i);if(n)S.m[i].n=n.value;saveMeet(S.m[i]);return}
+ if(el.dataset.up!==undefined&&el.files.length&&SB){upload(+el.dataset.up,[...el.files]);el.value=''}
+});
 $('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();render()});
 let dragId=null;
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');e.dataTransfer.setData('text/plain',dragId)});
 document.addEventListener('dragend',()=>{$$('.card.drag,.col.drop').forEach(x=>x.classList.remove('drag','drop'))});
 document.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();$$('.col.drop').forEach(x=>x!==c&&x.classList.remove('drop'));c.classList.add('drop')});
 document.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();const t=S.tasks.find(x=>x.id===dragId);dragId=null;if(!t||t.s===c.dataset.s)return render();
- t.s=c.dataset.s;if(t.s!=='todo'&&!t.as)t.as=TODAY;if(t.s==='done'&&!t.ae)t.ae=TODAY;if(t.s==='todo'||t.s==='doing')t.ae='';commit()});
+ t.s=c.dataset.s;if(t.s!=='todo'&&!t.as)t.as=TODAY;if(t.s==='done'&&!t.ae)t.ae=TODAY;if(t.s!=='done')t.ae='';saveTask(t)});
 const route=()=>{const h=location.hash.slice(1);V=VIEWS[h]?h:'board';render()};
 addEventListener('hashchange',route);
-route();
+route();load();
 }
 </script>
 </body>
