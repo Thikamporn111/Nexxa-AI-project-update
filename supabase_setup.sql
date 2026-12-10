@@ -70,7 +70,7 @@ insert into public.tasks (id,t,g,d,ps,pe,as_,ae,s,ev) values
 ('t4','ขั้น 4–5 แยกต้นผัก ตัดแสงสะท้อนและเงา หาใบอัตโนมัติ','vision','segmentation.py (กรอบ AUTO, NO_PLANT)','2026-11-16','2026-11-24','2026-11-17','2026-11-24','done',''),
 ('t5','ขั้น 6–8 Lab a*b*, Morphology, แบ่ง 3 กลุ่ม','vision','color_analysis.py, cleanup.py, decision.py, pipeline.py','2026-11-23','2026-12-04','2026-11-23','2026-12-04','done',''),
 ('t6','หน้ารายงานพร้อมรูป และบันทึก results.csv','app','report.py, storage.py, visualize.py (ดีไซน์ NEXXA)','2026-11-30','2026-12-11','2026-12-01',null,'review','ส่งให้อาจารย์ดูวันศุกร์ 11 ธ.ค.'),
-('t7','AI วิเคราะห์โรคใบด้วย Ollama + ค้นข้อมูลพืช','ai','ai_doctor.py, ollama_ai.py, web_search.py, plant_knowledge.py','2026-12-07','2026-12-18','2026-12-07',null,'doing',''),
+('t7','AI วิเคราะห์โรคใบด้วย Ollama + Gemini + ค้นข้อมูลพืช','ai','ai_doctor.py, ollama_ai.py, web_search.py, plant_knowledge.py','2026-12-07','2026-12-18','2026-12-07',null,'doing',''),
 ('t10','รถเดินตามเส้น หยุดที่สถานี RFID','hw','robot_line_rfid.ino, stations.py, robot_link.py','2026-12-07','2026-12-20','2026-12-08',null,'doing',''),
 ('t9','ฐานข้อมูล NEXXA DATABASE (Supabase)','data','database.py, database/schema.sql, pending_upload','2026-12-14','2026-12-22',null,null,'todo',''),
 ('t8','แชต NEXXA พูดเสียงได้ ตอบตามภาษาที่เลือก','ai','mobile_chat.py, plant_faq.py','2026-12-16','2026-12-25',null,null,'todo',''),
