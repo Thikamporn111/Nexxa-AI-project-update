@@ -243,7 +243,7 @@ const st=s=>{const t=ST[s]||ST.todo;return `<span class="st" style="color:${t[1]
 const diff=t=>{
  if(t.ae){const n=dd(t.pe,t.ae);return n>0?`<span class="df late">ช้า ${n} วัน</span>`:n<0?`<span class="df early">เร็ว ${-n} วัน</span>`:`<span class="df ok">ตรงแผน</span>`}
  const n=dd(t.pe,TODAY);return n>0?`<span class="df late">เลยกำหนด ${n} วัน</span>`:`<span class="df ok">เหลือ ${-n} วัน</span>`};
-const act=t=>`<span class="${t.est?'est':''}" title="${esc(t.ev)}">${t.est?'~ ':''}${fr(t.as,t.ae)}</span>`;
+const act=t=>`<span class="${t.est?'est':''}" title="${esc(t.ev)}">${t.est?'~ ':''}${!t.as?'ยังไม่เริ่ม':!t.ae?'เริ่ม '+f1(t.as)+' · ยังไม่เสร็จ':fr(t.as,t.ae)}</span>`;
 const cal='<svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>';
 let F={g:'all',q:''},V='board';
 const vis=()=>S.tasks.filter(t=>(F.g==='all'||t.g===F.g)&&(!F.q||(t.t+' '+t.d).toLowerCase().includes(F.q))).sort((a,b)=>a.ps.localeCompare(b.ps)||a.pe.localeCompare(b.pe));
