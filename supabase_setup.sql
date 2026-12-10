@@ -13,7 +13,9 @@ create table if not exists public.tasks (
   updated_at timestamptz not null default now()
 );
 create table if not exists public.meetings (
-  d date primary key,
+  id text primary key,
+  d date not null,
+  od date not null,
   f text not null,
   q jsonb not null default '[]',
   n text not null default '',
@@ -23,14 +25,14 @@ create table if not exists public.meetings (
 );
 create table if not exists public.meeting_files (
   id uuid primary key default gen_random_uuid(),
-  meeting_d date not null references public.meetings(d) on delete cascade,
+  meeting_id text not null references public.meetings(id) on delete cascade,
   name text not null,
   path text not null unique,
   size bigint not null default 0,
   mime text,
   created_at timestamptz not null default now()
 );
-create index if not exists meeting_files_meeting_d_idx on public.meeting_files(meeting_d);
+create index if not exists meeting_files_meeting_id_idx on public.meeting_files(meeting_id);
 
 -- The page is a public site with no login, so anyone with the link can read and edit.
 alter table public.tasks enable row level security;
@@ -91,15 +93,15 @@ insert into public.tasks (id,t,g,d,ps,pe,as_,ae,s,ev) values
 ('t25','ซ้อมนำเสนอ แก้ตามอาจารย์ และส่งฉบับสมบูรณ์','doc','ส่งรูปเล่ม + โค้ด + คู่มือ','2027-02-08','2027-02-12',null,null,'todo','')
 on conflict (id) do nothing;
 
-insert into public.meetings (d,f,q,n,ok,hol) values
-('2026-12-11','ครั้งแรก: สรุปงานที่เสร็จ (OpenCV ขั้น 1–8) ส่งหน้ารายงานพร้อมรูปให้ตรวจ และอัปเดต AI วิเคราะห์ใบกับรถเดินตามเส้น RFID','["เกณฑ์ % ใบเหลือง/ไหม้ที่ใช้แบ่ง 3 กลุ่มเหมาะไหม","หน้ารายงานควรมีข้อมูลอะไรเพิ่ม","จำนวนสถานีและระยะทางที่ใช้สาธิตจริง"]'::jsonb,'',false,null),
-('2026-12-18','AI วิเคราะห์ใบเสร็จ รถหยุดที่สถานีได้ เริ่มฐานข้อมูลและแชต','["ควรมีฐานข้อมูลออนไลน์หรือเก็บในเครื่องพอ","อาจารย์อยากให้ทดสอบกับผักชนิดไหน"]'::jsonb,'',false,null),
-('2026-12-25','ฐานข้อมูล Supabase แชตเสียง NEXXA และเริ่มเก็บชุดรูป','["เกณฑ์ติดป้ายรูป ใครช่วยยืนยันว่าใบป่วยจริง"]'::jsonb,'',false,null),
-('2027-01-01','วันหยุดปีใหม่ ส่งความคืบหน้ากล้องมือถือและหน้าจอสถานีเป็นข้อความแทน','["ส่งโครงร่างบทที่ 1–3 ให้อาจารย์อ่านล่วงหน้า"]'::jsonb,'',false,'วันขึ้นปีใหม่'),
-('2027-01-08','หยุดหลบสิ่งกีดขวาง HC-SR04 การ์ด LINE และชุดรูปครบ','["ต้องเก็บรูปขั้นต่ำกี่รูป","รูปแบบรูปเล่มที่ภาควิชากำหนด"]'::jsonb,'',false,null),
-('2027-01-15','Recall / Precision หลังปรับค่า','["ค่า Recall ที่ยอมรับได้สำหรับใบป่วย"]'::jsonb,'',false,null),
-('2027-01-22','ผลทดสอบทั้งระบบ วิ่งครบทุกสถานี และส่งร่างบทที่ 1–3','["ขอความเห็นร่างบทที่ 1–3"]'::jsonb,'',false,null),
-('2027-01-29','ความเสถียรและแบตเตอรี่ เริ่มคู่มือและบทที่ 4–5','["ปัญหาที่เจอในสนามจริงควรใส่ในรายงานแค่ไหน"]'::jsonb,'',false,null),
-('2027-02-05','คู่มือใช้งาน บทที่ 4–5 ร่างสไลด์และโปสเตอร์','["เวลานำเสนอกี่นาที ใครเป็นกรรมการ"]'::jsonb,'',false,null),
-('2027-02-12','ซ้อมนำเสนอ ตรวจรูปเล่มฉบับสุดท้าย','["ยืนยันวันส่งและสิ่งที่ต้องส่ง"]'::jsonb,'',false,null)
-on conflict (d) do nothing;
+insert into public.meetings (id,d,od,f,q,n,ok,hol) values
+('m1','2026-12-11','2026-12-11','ครั้งแรก: สรุปงานที่เสร็จ (OpenCV ขั้น 1–8) ส่งหน้ารายงานพร้อมรูปให้ตรวจ และอัปเดต AI วิเคราะห์ใบกับรถเดินตามเส้น RFID','["เกณฑ์ % ใบเหลือง/ไหม้ที่ใช้แบ่ง 3 กลุ่มเหมาะไหม","หน้ารายงานควรมีข้อมูลอะไรเพิ่ม","จำนวนสถานีและระยะทางที่ใช้สาธิตจริง"]'::jsonb,'',false,null),
+('m2','2026-12-18','2026-12-18','AI วิเคราะห์ใบเสร็จ รถหยุดที่สถานีได้ เริ่มฐานข้อมูลและแชต','["ควรมีฐานข้อมูลออนไลน์หรือเก็บในเครื่องพอ","อาจารย์อยากให้ทดสอบกับผักชนิดไหน"]'::jsonb,'',false,null),
+('m3','2026-12-25','2026-12-25','ฐานข้อมูล Supabase แชตเสียง NEXXA และเริ่มเก็บชุดรูป','["เกณฑ์ติดป้ายรูป ใครช่วยยืนยันว่าใบป่วยจริง"]'::jsonb,'',false,null),
+('m4','2027-01-01','2027-01-01','วันหยุดปีใหม่ ส่งความคืบหน้ากล้องมือถือและหน้าจอสถานีเป็นข้อความแทน','["ส่งโครงร่างบทที่ 1–3 ให้อาจารย์อ่านล่วงหน้า"]'::jsonb,'',false,'วันขึ้นปีใหม่'),
+('m5','2027-01-08','2027-01-08','หยุดหลบสิ่งกีดขวาง HC-SR04 การ์ด LINE และชุดรูปครบ','["ต้องเก็บรูปขั้นต่ำกี่รูป","รูปแบบรูปเล่มที่ภาควิชากำหนด"]'::jsonb,'',false,null),
+('m6','2027-01-15','2027-01-15','Recall / Precision หลังปรับค่า','["ค่า Recall ที่ยอมรับได้สำหรับใบป่วย"]'::jsonb,'',false,null),
+('m7','2027-01-22','2027-01-22','ผลทดสอบทั้งระบบ วิ่งครบทุกสถานี และส่งร่างบทที่ 1–3','["ขอความเห็นร่างบทที่ 1–3"]'::jsonb,'',false,null),
+('m8','2027-01-29','2027-01-29','ความเสถียรและแบตเตอรี่ เริ่มคู่มือและบทที่ 4–5','["ปัญหาที่เจอในสนามจริงควรใส่ในรายงานแค่ไหน"]'::jsonb,'',false,null),
+('m9','2027-02-05','2027-02-05','คู่มือใช้งาน บทที่ 4–5 ร่างสไลด์และโปสเตอร์','["เวลานำเสนอกี่นาที ใครเป็นกรรมการ"]'::jsonb,'',false,null),
+('m10','2027-02-12','2027-02-12','ซ้อมนำเสนอ ตรวจรูปเล่มฉบับสุดท้าย','["ยืนยันวันส่งและสิ่งที่ต้องส่ง"]'::jsonb,'',false,null)
+on conflict (id) do nothing;

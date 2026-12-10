@@ -176,6 +176,9 @@ dialog .r .del{margin-right:auto}
 .up{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px dashed #b9d9f5;border-radius:10px;color:var(--blue);background:#f3f9fe;cursor:pointer;font-size:14px;position:relative}
 .up input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .up.off{color:var(--gray);border-color:var(--line);background:var(--soft);cursor:not-allowed}
+.chg{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:12px;color:var(--mute)}
+.chg input{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;min-height:36px;max-width:150px;background:#fff;color:var(--ink)}
+.mv{color:#b07a0a!important}
 .up:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 .nt .r{justify-content:flex-start}
 [hidden]{display:none!important}
@@ -246,6 +249,8 @@ const SB_KEY='';
 const BUCKET='nexxa-files',MAXMB=50;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S=JSON.parse($('#state').textContent);S.files=[];
+const norm=()=>{S.m.forEach((m,i)=>{m.id=m.id||'m'+(i+1);m.od=m.od||m.d});S.m.sort((a,b)=>a.d.localeCompare(b.d))};norm();
+const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสฯ','ศุกร์','เสาร์'];
 const G={vision:['OpenCV','#e8478b'],hw:['ฮาร์ดแวร์','#f08c3a'],ai:['AI','#7b5cf5'],app:['เว็บ/แอป','#1d9bf0'],data:['ข้อมูล','#14a39a'],test:['ทดสอบ','#8a9a1e'],doc:['เอกสาร','#c99312']};
 const IC={
  todo:'<svg class="i" viewBox="0 0 20 20" style="color:#9aa0ad"><circle cx="10" cy="10" r="7" stroke-dasharray="2.6 2.4"/></svg>',
@@ -260,6 +265,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const dd=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const O='2026-11-02',E='2027-02-14',TOT=dd(O,E)+1,PX=8,TODAY=iso(new Date());
+const wd=s=>WD[D(s).getDay()];
 const f1=s=>{const d=D(s);return d.getDate()+' '+TM[d.getMonth()]};
 const fl=s=>{const d=D(s);return d.getDate()+' '+TMF[d.getMonth()]+' '+(d.getFullYear()+543)};
 const fr=(a,b)=>{if(!a)return '—';if(!b||a===b)return f1(a);const x=D(a),y=D(b);return x.getMonth()===y.getMonth()?x.getDate()+'–'+f1(b):f1(a)+' – '+f1(b)};
@@ -289,7 +295,7 @@ function side(){
  <div><small>กำหนดส่งฉบับสมบูรณ์</small><strong>${last?fl(last):'—'}</strong></div>
  <div><small>ความคืบหน้า</small><strong>${done}/${tot} งาน (${p}%)</strong></div>
  <div><small>ระหว่างทำ / รอตรวจ</small><strong>${doing} งาน · ยังไม่เริ่ม ${S.tasks.filter(t=>t.s==='todo').length}</strong></div>
- ${nx?`<button class="black" type="button" data-v="fridays">${IC.review.replace('#1d9bf0','#fff')}คุยอาจารย์ ศุกร์ ${f1(nx.d)}${nx.d===TODAY?' (วันนี้)':' (อีก '+dd(TODAY,nx.d)+' วัน)'}</button>`:''}`;
+ ${nx?`<button class="black" type="button" data-v="fridays">${IC.review.replace('#1d9bf0','#fff')}คุยอาจารย์ ${wd(nx.d)} ${f1(nx.d)}${nx.d===TODAY?' (วันนี้)':' (อีก '+dd(TODAY,nx.d)+' วัน)'}</button>`:''}`;
 }
 
 function list(){
@@ -312,7 +318,7 @@ function timeline(){
  for(let d=D(O);d<=D(E);d.setDate(d.getDate()+1)){const s=iso(d),x=dd(O,s)*PX;
   if(d.getDate()===1||s===O)mo+=`<span style="left:${x}px">${TMF[d.getMonth()]} ${d.getFullYear()+543}</span>`;
   if(d.getDay()===1)wk+=`<span style="left:${x}px">${d.getDate()}</span>`}
- S.m.forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="ศุกร์ ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
+ S.m.forEach(m=>{const x=dd(O,m.d)*PX+PX/2;wk+=`<em style="left:${x}px" title="${wd(m.d)} ${f1(m.d)} คุยอาจารย์"></em>`;fri+=`<i class="fl" style="left:${x-1}px"></i>`});
  const nowx=TODAY>=O&&TODAY<=E?`<i class="nl" style="left:${dd(O,TODAY)*PX+PX/2-1}px"></i>`:'';
  const body=rows.map(t=>{const col=(G[t.g]||G.doc)[1];
   const pb=`<i class="pb" style="left:${dd(O,t.ps)*PX}px;width:${(dd(t.ps,t.pe)+1)*PX}px;border-color:${col};background:${col}22" title="แผน ${fr(t.ps,t.pe)}"></i>`;
@@ -326,9 +332,9 @@ function fridays(){
  $('#v-fridays').innerHTML=`<div class="list">${S.m.map((m,i)=>{
   const a=iso(new Date(D(m.d).getTime()-6*864e5));
   const ag=S.tasks.filter(t=>(t.ae&&t.ae>=a&&t.ae<=m.d)||(!t.ae&&t.pe>=a&&t.pe<=m.d)||(t.ps<=m.d&&t.pe>=m.d&&t.s!=='done')).sort((x,y)=>x.pe.localeCompare(y.pe));
-  const fs=S.files.filter(f=>f.meeting_d===m.d);
+  const fs=S.files.filter(f=>f.meeting_id===m.id);
   const d=D(m.d),past=m.d<TODAY;
-  return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>ศุกร์ · ครั้งที่ ${i+1}</small>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
+  return `<article class="mt${m.d===nx?' now':''}${m.ok?' met':''}"><div class="dt"><b>${d.getDate()}</b><span>${TM[d.getMonth()]} ${d.getFullYear()+543}</span><small>${wd(m.d)} · ครั้งที่ ${i+1}</small>${m.d!==m.od?`<small class="mv">เลื่อนจาก ${wd(m.od)} ${f1(m.od)}</small>`:''}<label class="chg">เปลี่ยนวันคุย<input type="date" data-date="${i}" value="${m.d}" min="${O}" max="${E}"></label>${m.ok?'<span class="okb">คุยแล้ว</span>':''}</div>
   <div><h3>${esc(m.f)}</h3>${m.hol?`<div class="hol">${esc(m.hol)}</div>`:''}<h4>อัปเดตงานสัปดาห์นี้ (${fr(a,m.d)}) · ติ๊กเมื่อเสร็จ</h4><div class="ag">${ag.map(t=>`<label class="agi">${tick(t)}<span class="${t.s==='done'?'dn':''}">${esc(t.t)}</span>${st(t.s)}${diff(t)}</label>`).join('')||'<div>ไม่มีงานครบกำหนดในสัปดาห์นี้</div>'}</div><h4>คำถามถึงอาจารย์</h4><ul>${(m.q||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="nt"><label class="okl"><input type="checkbox" data-ok="${i}"${m.ok?' checked':''}>คุยกับอาจารย์แล้ว</label><h4 style="margin:0">อาจารย์แนะนำว่า</h4><textarea id="n-${i}" placeholder="จดสิ่งที่คุยกับอาจารย์ และงานที่ต้องแก้">${esc(m.n)}</textarea><div class="r"><button class="btn" type="button" data-save="${i}">บันทึกโน้ต</button></div>
   <h4 style="margin:6px 0 0">ไฟล์แนบ ${fs.length?'('+fs.length+')':''}</h4><ul class="files">${fs.map(f=>`<li>${clip}<a href="${esc(f.local?f.url:pub(f.path))}" target="_blank" rel="noopener"${f.local?" download=\""+esc(f.name)+"\"":""}>${esc(f.name)}</a><small>${kb(f.size)}${f.local?" · ในเครื่องนี้":""}</small><button type="button" class="x" data-rm="${esc(f.id)}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button></li>`).join('')}</ul>
@@ -361,21 +367,21 @@ const chk=r=>{if(r.error)throw r.error;return r};
 function local(){try{localStorage.setItem('nexxa-sched',JSON.stringify({v:S.v,at:Date.now(),tasks:S.tasks,m:S.m}));sv('warn','ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้')}catch(e){sv('warn','บันทึกไม่ได้')}}
 function saveTask(t){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('tasks').upsert(toRow(t))))}
 function delTask(id){S.tasks=S.tasks.filter(t=>t.id!==id);render();if(!SB)return local();run('กำลังลบ…',async()=>chk(await SB.from('tasks').delete().eq('id',id)))}
-function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({n:m.n,ok:m.ok,updated_at:new Date().toISOString()}).eq('d',m.d)))}
+function saveMeet(m){render();if(!SB)return local();run('กำลังบันทึก…',async()=>chk(await SB.from('meetings').update({d:m.d,n:m.n,ok:m.ok,updated_at:new Date().toISOString()}).eq('id',m.id)))}
 /* attachments without Supabase: kept in this browser (IndexedDB) */
 let idbP=null;
 const idb=()=>idbP||(idbP=new Promise((res,rej)=>{const r=indexedDB.open("nexxa-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
 const idbDo=(mode,fn)=>idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction("f",mode),q=fn(tx.objectStore("f"));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
-const asLocal=r=>({id:r.id,meeting_d:r.meeting_d,name:r.name,size:r.size,mime:r.mime,created_at:r.created_at,local:true,url:URL.createObjectURL(r.blob)});
+const asLocal=r=>({id:r.id,meeting_id:r.meeting_id||(S.m.find(m=>m.od===r.meeting_d)||{}).id,name:r.name,size:r.size,mime:r.mime,created_at:r.created_at,local:true,url:URL.createObjectURL(r.blob)});
 async function localFiles(){try{const all=await idbDo("readonly",s=>s.getAll());return (all||[]).sort((a,b)=>a.created_at.localeCompare(b.created_at)).map(asLocal)}catch(e){return []}}
 async function load(){
- if(!SB){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.tasks=L.tasks.map(t=>t.t==="AI วิเคราะห์โรคใบด้วย Ollama + ค้นข้อมูลพืช"?Object.assign(t,{t:"AI วิเคราะห์โรคใบด้วย Ollama + Gemini + ค้นข้อมูลพืช"}):t);S.m=L.m}}catch(e){}S.files=await localFiles();sv('warn',SB_KEY?'โหลดไลบรารี Supabase ไม่ได้':'ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้');render();return}
+ if(!SB){try{const L=JSON.parse(localStorage.getItem('nexxa-sched')||'null');if(L&&L.v===S.v){S.files=[];S.tasks=L.tasks.map(t=>t.t==="AI วิเคราะห์โรคใบด้วย Ollama + ค้นข้อมูลพืช"?Object.assign(t,{t:"AI วิเคราะห์โรคใบด้วย Ollama + Gemini + ค้นข้อมูลพืช"}):t);S.m=L.m;norm()}}catch(e){}S.files=await localFiles();sv('warn',SB_KEY?'โหลดไลบรารี Supabase ไม่ได้':'ยังไม่เชื่อม Supabase: บันทึกในเบราว์เซอร์นี้');render();return}
  sv('busy','กำลังโหลดจากฐานข้อมูล…');
  try{
   const[a,b,c]=await Promise.all([SB.from('tasks').select('*'),SB.from('meetings').select('*').order('d'),SB.from('meeting_files').select('*').order('created_at')]);
   chk(a);chk(b);chk(c);
   if(a.data.length)S.tasks=a.data.map(fromRow);
-  if(b.data.length)S.m=b.data.map(r=>({d:r.d,f:r.f,q:Array.isArray(r.q)?r.q:[],n:r.n||'',ok:!!r.ok,hol:r.hol||''}));
+  if(b.data.length)S.m=b.data.map(r=>({id:r.id,od:r.od,d:r.d,f:r.f,q:Array.isArray(r.q)?r.q:[],n:r.n||'',ok:!!r.ok,hol:r.hol||''}));
   S.files=c.data;sv('ok','ข้อมูลล่าสุดจากฐานข้อมูล');
  }catch(e){sv('warn','เชื่อมฐานข้อมูลไม่ได้: '+(e.message||e))}
  render();
@@ -386,15 +392,15 @@ async function upload(i,files){
   if(f.size>MAXMB*1048576){sv('warn',f.name+' ใหญ่เกิน '+MAXMB+' MB');continue}
   n++;if(lab)lab.textContent=`กำลังอัปโหลด ${n}/${files.length}: ${f.name}`;sv('busy','กำลังอัปโหลด…');
   const ext=(f.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0].toLowerCase();
-  const path=`${m.d}/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
+  const path=`${m.id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
   if(!SB){
-   const rec={id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),meeting_d:m.d,name:f.name,size:f.size,mime:f.type||"",created_at:new Date().toISOString(),blob:f};
+   const rec={id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),meeting_id:m.id,name:f.name,size:f.size,mime:f.type||"",created_at:new Date().toISOString(),blob:f};
    try{await idbDo("readwrite",s=>s.put(rec));S.files.push(asLocal(rec));sv("warn","แนบแล้ว (เก็บในเบราว์เซอร์นี้)")}catch(e){sv("warn","แนบไฟล์ไม่สำเร็จ: "+(e.message||e))}
    continue;
   }
   try{
    chk(await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined,upsert:false}));
-   const r=chk(await SB.from('meeting_files').insert({meeting_d:m.d,name:f.name,path,size:f.size,mime:f.type||null}).select().single());
+   const r=chk(await SB.from('meeting_files').insert({meeting_id:m.id,name:f.name,path,size:f.size,mime:f.type||null}).select().single());
    S.files.push(r.data);sv('ok','อัปโหลดแล้ว');
   }catch(e){sv('warn','อัปโหลดไม่สำเร็จ: '+(e.message||e))}
  }
@@ -452,6 +458,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.done){const t=S.tasks.find(x=>x.id===el.dataset.done);if(t)setDone(t,el.checked);return}
+ if(el.dataset.date!==undefined){const m=S.m[+el.dataset.date];if(!el.value||el.value===m.d)return;const n=$('#n-'+el.dataset.date);if(n)m.n=n.value;m.d=el.value;S.m.sort((a,b)=>a.d.localeCompare(b.d));saveMeet(m);return}
  if(el.dataset.ok!==undefined){const i=+el.dataset.ok;S.m[i].ok=el.checked;const n=$('#n-'+i);if(n)S.m[i].n=n.value;saveMeet(S.m[i]);return}
  if(el.dataset.up!==undefined&&el.files.length){upload(+el.dataset.up,[...el.files]);el.value=''}
 });
